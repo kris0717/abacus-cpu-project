@@ -15,15 +15,21 @@
 - 课程报告：[PDF](output/pdf/abacus_cpu_project_report.pdf) / [可编辑 Markdown](report.md)
 - 演示材料：[PDF](output/pdf/abacus_cpu_presentation.pdf) / [可编辑源稿](presentation.md)
 
-PR 提交不代表合并；未主张上游合并加分。姓名、学号、团队成员和贡献自述未提供，
-报告未编造个人信息。报告按提供的六部分文字要求组织，没有额外课程模板文件。
+PR 提交不代表合并；未主张上游合并加分。报告按提供的六部分文字要求组织。
+姓名、学号和团队成员由提交者填写。
+
+## AI 使用与个人贡献
+
+项目较多使用 AI 辅助编码、调试与自动化验证。本人承担任务定义、候选方案提供、
+验证要求、项目推进和材料审查。完整说明见 [CONTRIBUTION.md](CONTRIBUTION.md)，
+报告第六部分使用同一份已确认文字。
 
 ## 数据与证据
 
 - [最终结果](data/final/summary.md)，[机器可读数据](data/final/summary.json)
 - `data/final/runs/`：72 次运行，含预热与实测的 INPUT/STRU/KPT、stdout、SCF 日志与 run.json
 - `verification/`：官方测试、变异测试、未收敛负向检查、治理检查、环境和构建设置
-- [数据出处与许可](DATA_SOURCES.md)，[AI 使用与技术讨论](DISCUSSION.md)
+- [数据出处与许可](DATA_SOURCES.md)，[技术实现与验证记录](DISCUSSION.md)
 - [代码审查](REVIEW.md)，[上游 PR 正文](upstream-pr.md)
 - `figures/`：PNG 与 SVG 数据图，全部从同一份最终 JSON 生成
 
@@ -33,14 +39,10 @@ PR 提交不代表合并；未主张上游合并加分。姓名、学号、团�
 
 ## 复现
 
-将两个仓库置于同一父目录：
+完整构建、测量与报告生成步骤见 [REPRODUCE.md](REPRODUCE.md)。
+构建好核心候选和固定基线后，在资料仓库根目录运行：
 
 ```bash
-git clone -b perf/cpu-pw-veff-nonlocal-vnl https://github.com/kris0717/abacus-develop.git
-git clone https://github.com/kris0717/abacus-cpu-project.git
-cd abacus-develop
-# 依照 examples/cpu_pw_bench/README.md 构建候选和干净基线。
-cd ../abacus-cpu-project
 bash scripts/run_benchmark.sh ../abacus-develop ../abacus-baseline
 ```
 

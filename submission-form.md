@@ -24,13 +24,15 @@ PDF 附件：output/pdf/abacus_cpu_project_report.pdf
 
 数据出处、版本及许可：DATA_SOURCES.md
 
-AI 使用说明：报告第六部分及 DISCUSSION.md
+AI 使用与个人贡献说明：[CONTRIBUTION.md](CONTRIBUTION.md) 与报告第六部分。
+
+技术讨论与验证记录：[DISCUSSION.md](DISCUSSION.md) 和 [REVIEW.md](REVIEW.md)。
 
 ## 个人信息与自述
 
-姓名、学号、团队成员和个人贡献自述未提供，需提交者在课程表单中补充。
-Git 作者为当前登录 GitHub 账户 Xibei Zou（kris0717），AI 协作有明确记录。
-未编造团队分工、匿名互评或贡献系数。
+个人贡献自述已由本人确认，见 CONTRIBUTION.md。项目较多使用 AI 辅助编码与验证；
+本人承担任务定义、候选方案提供、验证要求、项目推进和材料审查。
+姓名、学号、团队成员、自评及互评结果由提交者在课程表单中填写。
 
 ## 评分口径
 

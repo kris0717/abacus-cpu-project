@@ -1,33 +1,54 @@
-# 代码审查记录
+# 代码审查与验证依据
 
-固定点：`0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a`。
-首次提交：`81d9543`；审查后的后端保护提交：`1376140`。
-使用项目 code-review 技能，两个独立审查分别检查规范与需求。
+核查范围为上游 `0d35f6f` 至候选 `1376140`。本文件整理规范、实现和执行证据，
+个人审阅职责见 [贡献说明](CONTRIBUTION.md)。这些检查记录不代表上游批准。
 
-## Standards
+## 实现与规范检查
 
-首次发现两项规范问题，均已修复：
+已处理的关键问题包括：
 
-1. `tools/` 不应加入算法专用 benchmark；已迁到 `examples/cpu_pw_bench/` 并配套 README。
-2. 新增测试只有 4 能带，不能进入四线程的并行分支；已覆盖 4/16/17 能带与两种 FFT 顺序。
+1. 算法专用 benchmark 迁到核心 `examples/cpu_pw_bench/`，补齐 README 与复现步骤。
+2. 新增测试由四能带扩展为 4/16/17 能带与两种 FFT 顺序，覆盖四线程并行门槛。
+3. 私有 FFT 缓冲区改用每线程独立 `fftw_malloc`，满足新数组执行对齐要求。
+4. 基准明确检查 SCF 收敛，拒绝未收敛但退出成功的运行。
+5. KML/MKL/Sunway 保留原能带路径；native FFTW 二进制在该后端保护前后 SHA-256 相同。
 
-最终提交没有确认的新硬性规范问题。`<memory>` 与 `<vector>` 直接用于私有 FFT 缓冲区
-所有权；治理检查无 ERROR。没有请求治理例外。
+治理检查没有 ERROR，剩余两项头文件依赖提示与一项文档同步提示。
+`<memory>`/`<vector>` 直接用于缓冲区所有权；核心 example README 已补充说明，
+INPUT 与公共接口未变化。准确输出见 [governance-final.log](verification/governance-final.log)。
 
-判断项：Veff 直接使用基组的 FFT 映射与变换细节，存在可进一步迁入基组模块的重复职责。
-测试 CMake 复用现有 serial target 模式；未来拆分 source 时应同步更新这些源列表。
+设计判断：Veff 直接读取基组 FFT 映射，未来可将私有缓冲区变换迁入基组模块。
+测试 CMake 复用现有 serial target 模式，生产源拆分时应同步源列表。
 
-## Spec
+## 单元与 MPI 测试
 
-首次发现并修复：
+下列测试在 OMP=1/2/4、OPENBLAS_NUM_THREADS=1 下分别通过：
 
-1. 普通 vector 分配及线程偏移不能保证 FFTW 新数组执行的对齐；已改为每线程独立 fftw_malloc。
-2. 原测试未覆盖并行路径；六个参数组合已覆盖，且通过变异验证证明敏感。
-3. 基准只检查最终能量，可能接受未收敛 SCF；现明确检查 `#SCF IS CONVERGED#`，
-   未收敛负向实验退出 1，不报告加速比。
+| 测试 | 每种线程数的结果 |
+|---|---|
+| MODULE_PW_Hamilt_Kernels_UTs | 17/17 |
+| MODULE_PW_PW_Kernels_UTs | 3/3 |
+| MODULE_PW_basis_pw_k_serial | 7/7，另 1 项手动计时测试跳过 |
+| MODULE_PW_op_pw_veff | 6/6 |
+| MODULE_PW_op_pw_meta | 1/1 |
 
-最终需求审查无确认的阻塞问题。KML/MKL/Sunway 的共享 FFT 计划行为未在本机验证，
-追加保护使这些后端保留原有能带执行路径；本机 native FFTW 二进制 SHA-256 在该保护前后相同。
-GPU/LCAO 和其他 FFT 后端验证明确未执行。最终完整性能矩阵九组均通过。
+MPI PW 测试在 MPI=1/OMP=2 下为 52/52（1 skipped），MPI=2/OMP=1 下为 53/53。
+精确命令与完整输出见 [core-tests.log](verification/core-tests.log)。
 
-两轴结果：规范硬性问题 0；需求确认问题 0。上述设计判断和验证范围不等于上游 review 批准。
+## 回归测试敏感性与收敛检查
+
+六个 Veff 参数组合对比单线程和四线程输出。只将并行路径势能乘法减半时，四个
+并行用例失败、两个回退用例通过；恢复后六个通过。故意失败的输出保存在
+[operator-mutation.log](verification/operator-mutation.log)，不属于最终代码失败。
+
+`scf_nmax=1` 的真实 SCF 未收敛，基准脚本按预期退出 1，不报告加速比。
+输出见 [unconverged-check.log](verification/unconverged-check.log)。
+
+## 性能验证与范围
+
+最终九组配置均通过收敛及 1e-8 eV 能量容差检查，最大能量差为 1.59e-12 eV，
+端到端加速为 1.059–1.251×。全部配置与各次时间见
+[summary.json](data/final/summary.json)，测法见 [复现说明](REPRODUCE.md)。
+
+本机未运行 GPU、LCAO 或其他 FFT 后端构建，也未测硬件计数器。固定硅自测输入
+不替代课程评分方的统一负载；每组仅三次实测，不主张统计显著性。

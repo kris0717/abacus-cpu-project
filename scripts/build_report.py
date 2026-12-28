@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT = "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"
 pdfmetrics.registerFont(TTFont("CJK", FONT))
 pdfmetrics.registerFont(TTFont("Latin", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-plt.rcParams.update({"font.family": ["DejaVu Sans", FontProperties(fname=FONT).get_name()], "axes.unicode_minus": False, "font.size": 10})
+plt.rcParams.update({"font.family": ["DejaVu Sans", FontProperties(fname=FONT).get_name()], "axes.unicode_minus": False, "font.size": 10, "svg.hashsalt": "abacus-cpu-project"})
 BLUE = colors.HexColor("#17476b")
 BODY = ParagraphStyle("Body", fontName="CJK", fontSize=10.2, leading=17, wordWrap="CJK", spaceAfter=9)
 H1 = ParagraphStyle("H1", parent=BODY, fontSize=19, leading=27, textColor=BLUE, spaceAfter=17)
@@ -61,6 +61,8 @@ def main():
     rows = source["results"]
     assert all(r["valid"] for r in rows)
     meta = json.loads((ROOT/"submission.json").read_text())
+    contribution_paragraphs = [p.strip() for p in (ROOT/"CONTRIBUTION.md").read_text().split("\n\n") if p.strip() and not p.lstrip().startswith("#")]
+    assert len(contribution_paragraphs) == 3
     figures = ROOT/"figures"; figures.mkdir(exist_ok=True)
     output = ROOT/"output/pdf"; output.mkdir(parents=True, exist_ok=True)
     cases = ["Si2_80Ry_6k", "Si8_60Ry_4k", "Si8_gamma"]
@@ -76,7 +78,7 @@ def main():
     ax.set_xticks(range(3), cases); ax.set_ylim(.9, max(r["wall_speedup_median_paired"] for r in rows)+.13)
     ax.set_ylabel("端到端加速比（基线 / 候选）"); ax.legend(ncol=3, frameon=False, loc="upper left")
     ax.spines[["top","right"]].set_visible(False); fig.tight_layout()
-    for ext in ["png","svg"]: fig.savefig(figures/f"speedup.{ext}", dpi=220)
+    for ext in ["png","svg"]: fig.savefig(figures/f"speedup.{ext}", dpi=220, metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(8.2, 3.3))
     labels = [f"{r['case']}\n{r['omp']}线程" for r in rows]
@@ -89,7 +91,7 @@ def main():
     ax.plot(range(9), [r["wall_speedup_median_paired"] for r in rows], "s-", label="端到端实测", color=palette[2])
     ax.set_xticks(range(9), labels, fontsize=6.5); ax.set_ylabel("加速比"); ax.legend(frameon=False, fontsize=8)
     ax.spines[["top","right"]].set_visible(False); fig.tight_layout()
-    for ext in ["png","svg"]: fig.savefig(figures/f"amdahl.{ext}", dpi=220)
+    for ext in ["png","svg"]: fig.savefig(figures/f"amdahl.{ext}", dpi=220, metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(8.2, 2.5)); ax.axis("off")
     nodes = ["G 空间波函数", "Z 逆 FFT", "散射到实空间", "XY 逆 FFT", "乘有效势", "XY 正 FFT", "收集 Z 棒", "Z 正 FFT 并累加"]
@@ -104,7 +106,7 @@ def main():
             end=(nx-.015,ny+.08) if row==0 and r2==row else (nx+.225,ny+.08) if r2==row else (nx+.105,ny+.22)
             ax.annotate("",xy=end,xytext=start,arrowprops=dict(arrowstyle="->",color="#27648c"))
     fig.tight_layout()
-    for ext in ["png","svg"]: fig.savefig(figures/f"dataflow.{ext}", dpi=220)
+    for ext in ["png","svg"]: fig.savefig(figures/f"dataflow.{ext}", dpi=220, metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
 
     speeds = [r["wall_speedup_median_paired"] for r in rows]
@@ -114,7 +116,7 @@ def main():
     sections = [
       ("一、背景与选题", [
         "ABACUS 是用于电子结构计算的开源密度泛函理论软件。平面波自洽场（SCF）计算反复执行 Hamiltonian 对波函数的作用，其中有效局域势涉及 G 空间与实空间之间的 FFT，非局域赝势涉及投影子收缩。本项目针对笔记本 CPU 上这些重复计算的线程调度、内存拷贝和循环访问开销。",
-        "选择该题的原因是工作负载真实、上游源码和官方测试公开、输入可以固定，而且优化可以在不修改物理模型及 INPUT 语义的前提下验证。基线固定为上游 0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a，不使用 Gemini 提供的口头性能数字作为证据。",
+        "选择该题的原因是工作负载真实、上游源码和官方测试公开、输入可以固定，而且优化可以在不修改物理模型及 INPUT 语义的前提下验证。基线固定为上游 0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a。本项目使用实际构建、测试与原始日志作为验证依据。",
         "基础版范围：完成基线/候选构建、官方内核测试、非局域循环局部性优化和统一测法。进阶版范围：加入 CPU 能带级 OpenMP 并行、消除冗余拷贝、修复嵌套 FFTW 线程开销，并对小能带组保留网格并行路径。GPU、量化、混合精度和新的物理算法不在本项目范围内。",
         "性能矩阵中的三个硅输入为本项目固定的自测算例。它们用于复现优化行为；官方 GTest 用于正确性验证。截图中有关自测 benchmarks 是否计入评分的原句尚不明确，本报告不把自测结果等同于评分方采用的统一负载。"
       ]),
@@ -133,23 +135,21 @@ def main():
         "加速比定义为每对基线/候选时间比的中位数；时间列分别为三次时间中位数。能量差取六次实测能量的 max-min，阈值为 1e-8 eV。必须同时满足退出码 0、明确 SCF 收敛、能量与计时存在。刻意设置 scf_nmax=1 的负向用例返回 1，证明未收敛结果不能被报告为成功。"
       ]),
       ("四、结果与分析", [summary,
-        "下表包含全部九组预先设定配置，没有剔除慢结果或选取最快单次。图表使用同一份 summary.json 生成。三次重复只能反映本机这次实验的波动，未提供统计显著性或跨设备泛化结论。"
+        "表中列出全部九组预先设定配置，没有剔除慢结果或选取最快单次。图表使用同一份 summary.json 生成。三次重复只能反映本机这次实验的波动，未提供统计显著性或跨设备泛化结论。"
       ]),
       ("五、结论、不足与下一步", [
         summary,
-        "基础版和进阶版的代码、正确性验证、复现脚本、原始日志以及公开仓库交付已完成。性能增益主要来自减少同步、拷贝和重复计算，而非改变物理模型。小能带组的回退条件解决了 Si2 在 4 线程下的负载不均衡问题。",
+        "基础版和进阶版的代码、正确性验证、复现脚本及原始日志已完成；报告与资料随仓库提供。性能增益主要来自减少同步、拷贝和重复计算，而非改变物理模型。小能带组的回退条件解决了 Si2 在 4 线程下的负载不均衡问题。",
         "Amdahl 模型使用基线 Veff 占端到端时间比例 p，及该计时器加速比 Sv，给出 1/[(1-p)+p/Sv]。实际端到端收益还包含非局域等其他内核改善和进程启动噪声，因此该图用于对照局部优化对整体收益的限制，而非因果归因。",
         "能带负载均衡上界为 nbands/[T*ceil(nbands/T)]。Si2 的 14 能带分到 4 线程是 4/4/3/3，上界为 0.875；每线程至少四能带的门槛使该配置走回退路径。固定门槛仍是经验性的，尚未在更大系统和更多线程数上验证。",
         "Roofline 方面，两个复数网格拷贝每能带约产生 64*nrxx 字节读写流量，消除拷贝可以减少内存带宽压力。FFT 的同步和调度成本不由传统 FLOP/Byte 比例充分表达。本次未测峰值带宽、硬件计数器、CPI 或实际 FLOP/s，不绘制带虚构坐标的 Roofline 图。",
         "限制：只在一台 CPU 设备上测试、每组仅三次实测、启动开销纳入 wall time，GPU 与其他 FFT 后端尚未运行。下一步是按评分方指定负载复测并增加重复次数，以及按上游 review 反馈决定是否将 FFT 与非局域优化拆开。PR 已提交不代表已合并，合并加分当前不主张。"
       ]),
       ("六、AI 使用说明与验证", [
-        "Gemini Neon 用于最初的 CPU 优化草案；Claude 用于交付核查、基线重建、性能问题定位与早期修复；Codex 用于续接未完成工作、补齐测试覆盖、修复 FFTW 缓冲区对齐、收敛检查、最终测试与数据整理，并生成报告文字和图表。所有 AI 产出经本机命令和日志验证。",
-        "新增算子回归测试覆盖两种 FFT 顺序、两个 k 点、4/16/17 能带，以及单线程/四线程对比，共 6 个用例。将仅并行路径的有效势乘法故意减半时，4 个并行用例失败、2 个回退用例通过；恢复后 6 个通过。该变异验证用于证明测试确实覆盖新增路径。",
-        "官方测试：Hamilt kernels 17/17、PW kernels 3/3、basis_pw_k_serial 7/7（另 1 个手动 timer 基准跳过）、op_pw_meta 1/1，均在 OMP=1/2/4 下通过；新增 Veff 测试 6/6 同样通过。MPI PW 测试在 MPI=1、OMP=2 下 52/52（1 skipped），MPI=2、OMP=1 下 53/53。",
-        "独立审查按代码规范和需求两个维度进行。首次审查发现并行测试未达门槛、FFTW 对齐和收敛判断不足，随后修复并重新审查。最终无确认的阻塞项；剩余设计判断是 Veff 中直接访问基组 FFT 布局，未来可迁入基组模块。治理检查无 ERROR，新增 memory/vector 头文件是缓冲区所有权所需；无新 INPUT 语义。",
-        "Git 作者使用当前登录账户的公开身份，提交注明 Codex 共同作者。commit/PR 历史记录代码来源与修改过程，但不能单独推断团队成员贡献系数。未获得姓名、学号、成员列表、自评及互评，报告未编造这些信息；提交者应在课程表单中自行补充。",
-        "资料包括最终原始运行日志、构建环境、测试输出、负向验证、审查记录、数据来源与可编辑报告源文。讨论记录只整理现有会话中的技术决策，没有捏造团队会议或匿名初审。"
+        *contribution_paragraphs,
+        "新增算子回归测试覆盖两种 FFT 顺序、两个 k 点、4/16/17 能带，以及单线程/四线程对比，共 6 个用例。仅将并行路径势能乘法减半时，4 个并行用例失败、2 个回退用例通过；恢复后 6 个通过，证明测试覆盖新增路径。",
+        "官方测试：Hamilt kernels 17/17、PW kernels 3/3、basis_pw_k_serial 7/7（另 1 项手动 timer 基准跳过）、op_pw_meta 1/1，均在 OMP=1/2/4 下通过；新增 Veff 测试 6/6。MPI PW 测试在 MPI=1、OMP=2 下 52/52（1 skipped），MPI=2、OMP=1 下 53/53。准确命令和证据见 REVIEW.md 与 verification/。",
+        "规范、实现及测法的核查记录见 REVIEW.md；原始输入与日志见 data/final/。治理检查无 ERROR，包含需说明的头文件依赖和文档提示。姓名、学号、团队成员及贡献系数由提交者填写，不由代码行数或 AI 执行记录自动推断。"
       ])
     ]
 
@@ -178,7 +178,7 @@ def main():
 
     # A portable presentation PDF plus editable outline, generated from the same verified data.
     deck = canvas.Canvas(str(output/"abacus_cpu_presentation.pdf"),pagesize=(960,540))
-    slide_items = [("ABACUS CPU 平面波优化",summary,None), ("真实 SCF 负载与优化范围",sections[0][1][0],None), ("能带并行与 FFT 数据流",sections[1][1][0],"dataflow.png"), ("九组配置的完整结果",summary,"speedup.png"), ("局部优化受 Amdahl 与负载均衡限制",sections[4][1][2],"amdahl.png"), ("验证与可复现交付",sections[5][1][1],None)]
+    slide_items = [("ABACUS CPU 平面波优化",summary,None), ("真实 SCF 负载与优化范围",sections[0][1][0],None), ("能带并行与 FFT 数据流",sections[1][1][0],"dataflow.png"), ("九组配置的完整结果",summary,"speedup.png"), ("局部优化受 Amdahl 与负载均衡限制",sections[4][1][2],"amdahl.png"), ("验证、AI使用与个人贡献", "代码实现、问题定位及多数自动化验证由 AI 辅助完成。本人承担任务定义、候选方案提供、验证要求、项目推进和材料审查。完整分工见 CONTRIBUTION.md；准确测试输出与原始数据随仓库提供。",None)]
     outline=["# 演示材料源稿", "", "PDF 版本：output/pdf/abacus_cpu_presentation.pdf", ""]
     for idx,(title,text,chart) in enumerate(slide_items):
         deck.setFillColor(colors.HexColor("#f5f8fa")); deck.rect(0,0,960,540,fill=1,stroke=0)
