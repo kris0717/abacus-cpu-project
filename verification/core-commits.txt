@@ -1,0 +1,23 @@
+commit 137614067937dfd39e949b9226c3c31d05b8ab65
+Author:     Xibei Zou <190577855+kris0717@users.noreply.github.com>
+AuthorDate: Mon Dec 28 09:26:05 2026 +0800
+Commit:     Xibei Zou <190577855+kris0717@users.noreply.github.com>
+CommitDate: Mon Dec 28 09:26:05 2026 +0800
+
+    fix: retain serial band execution on unverified FFT providers
+    
+    Limit coarse band parallelism to native FFTW OpenMP builds; KML, MKL and Sunway retain the existing path. The tested native build remains byte-identical after this guard.
+    
+    Co-authored-by: Codex <codex@openai.com>
+
+commit 81d95430e4b2d734f80d5685444ae9afa0e5a391
+Author:     Xibei Zou <190577855+kris0717@users.noreply.github.com>
+AuthorDate: Mon Dec 28 09:20:24 2026 +0800
+Commit:     Xibei Zou <190577855+kris0717@users.noreply.github.com>
+CommitDate: Mon Dec 28 09:20:24 2026 +0800
+
+    perf: improve CPU plane-wave Hamiltonian execution
+    
+    Use band parallelism with FFTW-aligned scratch buffers for sufficiently large single-pool CPU workloads. Avoid nested y-direction FFT threads and improve nonlocal projector locality. Add operator regression coverage and a reproducible example benchmark.
+    
+    Co-authored-by: Codex <codex@openai.com>

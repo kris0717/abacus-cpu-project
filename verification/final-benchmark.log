@@ -1,0 +1,10 @@
+Si2_80Ry_6k    OMP=1: base 8.035s cand 7.566s speedup 1.0673 veff 1.0827 |ΔE|=0.00e+00 eV
+Si2_80Ry_6k    OMP=2: base 5.511s cand 5.176s speedup 1.0648 veff 1.0907 |ΔE|=0.00e+00 eV
+Si2_80Ry_6k    OMP=4: base 4.618s cand 4.229s speedup 1.0958 veff 1.122 |ΔE|=1.99e-13 eV
+Si8_60Ry_4k    OMP=1: base 24.539s cand 23.018s speedup 1.0748 veff 1.106 |ΔE|=0.00e+00 eV
+Si8_60Ry_4k    OMP=2: base 17.087s cand 15.613s speedup 1.0944 veff 1.1276 |ΔE|=0.00e+00 eV
+Si8_60Ry_4k    OMP=4: base 17.783s cand 14.210s speedup 1.2514 veff 1.3567 |ΔE|=3.41e-13 eV
+Si8_gamma      OMP=1: base 3.383s cand 3.203s speedup 1.0586 veff 1.1111 |ΔE|=0.00e+00 eV
+Si8_gamma      OMP=2: base 2.510s cand 2.344s speedup 1.0722 veff 1.102 |ΔE|=0.00e+00 eV
+Si8_gamma      OMP=4: base 2.695s cand 2.281s speedup 1.1606 veff 1.3261 |ΔE|=1.59e-12 eV
+Wrote /home/cuikaiqi/repo/experiment/abacus-cpu-project/data/final/summary.md

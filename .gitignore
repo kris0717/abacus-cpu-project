@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+tmp/
+data/reproduction/
+verification/unconverged/runs/
+*.zip
+data/final/runs/**/OUT.*/*-CHARGE-DENSITY.restart

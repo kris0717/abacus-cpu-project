@@ -1,0 +1,33 @@
+{
+  "cpu_physical_cores": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "logical_cpus": 8,
+  "baseline": {
+    "path": "/home/cuikaiqi/repo/experiment/abacus-baseline/build/abacus_pw_para",
+    "sha256": "5c679a47f8d6694c5610c347ff4e11eae566938ce1f865d3b7723f417f744b38"
+  },
+  "candidate": {
+    "path": "/home/cuikaiqi/repo/experiment/abacus-develop/build/abacus_pw_para",
+    "sha256": "fac0576f73707201538e7bfc023c3d28c473d5e7fe204b5203d0cdfb1dcb1624"
+  },
+  "mpirun": "/home/cuikaiqi/abacus-env/bin/mpirun",
+  "omp": [
+    1,
+    2,
+    4
+  ],
+  "reps": 3,
+  "cases": [
+    "Si2_80Ry_6k",
+    "Si8_60Ry_4k",
+    "Si8_gamma"
+  ],
+  "scf_nmax": 100,
+  "energy_tolerance_eV": 1e-08,
+  "script_sha256": "1fe436f36158add960df915252d88a4f5658cd4607361debf2882bd174425932",
+  "pseudopotential_sha256": "6ab22ac0f3309ea597fc4a0c634d11b9c81e1c3a99d9d504eebee2b79a5d699b"
+}

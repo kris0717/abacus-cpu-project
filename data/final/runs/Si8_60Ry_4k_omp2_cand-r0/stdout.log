@@ -1,0 +1,89 @@
+Info: Local MPI proc number: 1,OpenMP thread number: 2,Total thread number: 2,Local thread limit: 8
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta16
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: 0d35f6f (Sat Dec 26 22:04:20 2026 +0800)
+
+ Mon Dec 28 09:25:18 2026
+ MAKE THE DIR         : OUT.Si8_60Ry_4k/
+ RUNNING WITH DEVICE  : CPU / Intel(R) Core(TM) i5-10200H CPU @ 2.40GHz (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+ UNIFORM GRID DIM          : 54 * 54 * 54
+ UNIFORM GRID DIM (BIG)    : 54 * 54 * 54
+ DONE(0.0894297  SEC) : SYMMETRY
+ DONE(0.0894355  SEC) : SETUP UNITCELL
+ DONE(0.163225   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       10              1           2             2             
+ ----------------------------------------------------------------
+ Use plane wave basis
+ ----------------------------------------------------------------
+ ELEMENT NATOM       
+ Si      8           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.179845   SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(0.186331   SEC) : LOCAL POTENTIAL
+ DONE(0.196324   SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 33.2657
+ DONE(0.205662   SEC) : INIT BASIS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(0.292935   SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ DS1   -8.62579763e+02   0.00000000e+00   2.5268e-01   4.52
+ DS2   -8.62760764e+02  -1.81001169e-01   6.7833e-03   1.48
+ DS3   -8.62777643e+02  -1.68782931e-02   1.3187e-04   2.26
+ DS4   -8.62778127e+02  -4.84078434e-04   1.1949e-05   2.28
+ DS5   -8.62778156e+02  -2.97013886e-05   5.5483e-07   2.13
+ DS6   -8.62778157e+02  -9.19174012e-07   6.4480e-08   2.28
+
+ TIME STATISTICS
+-------------------------------------------------------------------
+    CLASS_NAME           NAME        TIME/s  CALLS   AVG/s  PER/%  
+-------------------------------------------------------------------
+                   total             15.26  17       0.90   100.00 
+ Driver            atomic_world      15.26  1        15.26  100.00 
+ Relax_Driver      relax_driver      15.05  1        15.05  98.61  
+ ESolver_KS        runner            15.05  1        15.05  98.61  
+ ESolver_KS        scf_loop          14.96  1        14.96  98.00  
+ ESolver_KS_PW     hamilt2rho_single 14.85  7        2.12   97.28  
+ HSolverPW         solve             14.77  7        2.11   96.74  
+ HSolverPW         solve_psik        12.74  70       0.18   83.45  
+ Diago_DavSubspace diag_once         12.62  70       0.18   82.70  
+ Diago_DavSubspace first             3.65   70       0.05   23.94  
+ Operator          hPsi              9.87   327      0.03   64.63  
+ Operator          veff_pw           9.13   327      0.03   59.83  
+ NonlocalWorkspace apply             0.68   327      0.00   4.49   
+ Diago_DavSubspace cal_elem          1.15   327      0.00   7.52   
+ Diago_DavSubspace diag_zhegvx       0.37   327      0.00   2.46   
+ Diago_DavSubspace cal_grad          7.38   257      0.03   48.35  
+ PW_Basis_K        recip2real        2.01   2085     0.00   13.17  
+ PW_Basis_K        real2recip        0.21   270      0.00   1.38   
+ Diago_DavSubspace last              0.26   71       0.00   1.72   
+ ElecStatePW       psiToRho          1.94   7        0.28   12.71  
+-------------------------------------------------------------------
+
+
+ START  Time  : Mon Dec 28 09:25:18 2026
+ FINISH Time  : Mon Dec 28 09:25:33 2026
+ TOTAL  Time  : 15
+ SEE INFORMATION IN : OUT.Si8_60Ry_4k/

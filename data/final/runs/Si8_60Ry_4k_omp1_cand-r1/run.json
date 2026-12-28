@@ -1,0 +1,115 @@
+{
+  "run_id": "cand-r1",
+  "case": "Si8_60Ry_4k",
+  "omp": 1,
+  "cores": "0",
+  "binary": "/home/cuikaiqi/repo/experiment/abacus-develop/build/abacus_pw_para",
+  "returncode": 0,
+  "converged": true,
+  "wall_seconds": 23.0181,
+  "energy_eV": -862.7781572911246,
+  "veff_pw_seconds": 15.24,
+  "veff_pw_calls": 327,
+  "timers": {
+    "Driver:atomic_world": {
+      "seconds": 22.7,
+      "calls": 1,
+      "percent": 100.0
+    },
+    "Relax_Driver:relax_driver": {
+      "seconds": 22.49,
+      "calls": 1,
+      "percent": 99.05
+    },
+    "ESolver_KS:runner": {
+      "seconds": 22.49,
+      "calls": 1,
+      "percent": 99.05
+    },
+    "ESolver_KS:scf_loop": {
+      "seconds": 22.36,
+      "calls": 1,
+      "percent": 98.48
+    },
+    "ESolver_KS_PW:hamilt2rho_single": {
+      "seconds": 22.19,
+      "calls": 7,
+      "percent": 97.74
+    },
+    "HSolverPW:solve": {
+      "seconds": 22.08,
+      "calls": 7,
+      "percent": 97.24
+    },
+    "HSolverPW:solve_psik": {
+      "seconds": 18.71,
+      "calls": 70,
+      "percent": 82.43
+    },
+    "Diago_DavSubspace:diag_once": {
+      "seconds": 18.55,
+      "calls": 70,
+      "percent": 81.72
+    },
+    "Diago_DavSubspace:first": {
+      "seconds": 5.77,
+      "calls": 70,
+      "percent": 25.41
+    },
+    "Operator:hPsi": {
+      "seconds": 15.92,
+      "calls": 327,
+      "percent": 70.12
+    },
+    "Operator:veff_pw": {
+      "seconds": 15.24,
+      "calls": 327,
+      "percent": 67.12
+    },
+    "PW_Basis_K:recip2real": {
+      "seconds": 10.49,
+      "calls": 7018,
+      "percent": 46.21
+    },
+    "PW_Basis_K:gathers_zero_serial": {
+      "seconds": 0.62,
+      "calls": 7018,
+      "percent": 2.74
+    },
+    "PW_Basis_K:real2recip": {
+      "seconds": 6.97,
+      "calls": 5203,
+      "percent": 30.7
+    },
+    "NonlocalWorkspace:apply": {
+      "seconds": 0.62,
+      "calls": 327,
+      "percent": 2.73
+    },
+    "Diago_DavSubspace:cal_elem": {
+      "seconds": 1.07,
+      "calls": 327,
+      "percent": 4.7
+    },
+    "Diago_DavSubspace:diag_zhegvx": {
+      "seconds": 0.35,
+      "calls": 327,
+      "percent": 1.54
+    },
+    "Diago_DavSubspace:cal_grad": {
+      "seconds": 11.31,
+      "calls": 257,
+      "percent": 49.8
+    },
+    "Diago_DavSubspace:last": {
+      "seconds": 0.24,
+      "calls": 71,
+      "percent": 1.07
+    },
+    "ElecStatePW:psiToRho": {
+      "seconds": 3.23,
+      "calls": 7,
+      "percent": 14.21
+    }
+  }
+}
