@@ -7,7 +7,7 @@
 - upstream: https://github.com/deepmodeling/abacus-develop
 - core: https://github.com/kris0717/abacus-develop
 - materials: https://github.com/kris0717/abacus-cpu-project
-- pull_request: 无
+- pull_request: https://github.com/deepmodeling/abacus-develop/pull/8697
 - core_commit: 137614067937dfd39e949b9226c3c31d05b8ab65
 
 ## 一、背景与选题
