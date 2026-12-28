@@ -109,6 +109,9 @@ def main():
     for ext in ["png","svg"]: fig.savefig(figures/f"dataflow.{ext}", dpi=220, metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
 
+    for svg in figures.glob("*.svg"):
+        svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
+
     speeds = [r["wall_speedup_median_paired"] for r in rows]
     errors = [r["abs_delta_energy_eV"] for r in rows]
     best = max(rows, key=lambda r:r["wall_speedup_median_paired"])
