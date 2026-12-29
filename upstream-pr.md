@@ -1,85 +1,73 @@
 ### Reminder
 - [x] I have read `AGENTS.md` and `docs/developers_guide/agent_governance.md`.
-- [x] I have linked an issue or explained why this PR does not need one.
-- [x] I have added adequate unit tests and/or case tests.
-- [x] I have listed the exact verification commands and results.
-- [x] I have described user-visible behavior, including INPUT changes.
-- [x] I have explained the core-module impact.
-- [x] I have listed governance exception requirements (none).
+- [x] I have explained why this PR does not need a linked issue.
+- [x] I have added focused operator tests and case verification.
+- [x] I have listed exact verification commands and observed results.
+- [x] I have described user-visible behavior and core-module impact.
+- [x] No governance exception is requested.
 
 ### Linked Issue
-No existing issue: this is a scoped CPU PW performance improvement. No physical model or INPUT parameter changes.
+No existing issue: this is a scoped CPU PW performance improvement with no physical model, INPUT or public API change.
 
 ### What's changed?
 ## Summary
-CPU PW SCF spends repeated time in local-potential FFTs and nonlocal projector loops. This change reduces per-band barriers and grid copies, improves projector locality, and avoids nested FFTW y-plan execution.
+
+CPU PW SCF repeats local-potential FFTs and nonlocal projector contractions. This change reduces per-band barriers and grid copies, improves projector locality, and prevents nested FFTW teams when distributing bands over OpenMP workers.
 
 ```text
-CPU + one rank/pool + non-gamma + scalar + >=4 bands/thread
-  -> distribute bands over OpenMP threads
-     -> private FFTW-allocated scratch arrays
-     -> inverse FFT -> multiply Veff -> forward FFT -> accumulate
+native FFTW + CPU + one rank/pool + non-gamma scalar + >=4 bands/thread
+  -> distribute bands to workers with private aligned scratch
+  -> limit each worker to one active OpenMP level
+  -> inverse FFT -> Veff -> forward FFT -> accumulate
 other configurations
-  -> retain per-band/grid execution
+  -> existing per-band execution with CPU grid-copy reduction
 ```
 
-- `Veff` uses band parallelism only for native FFTW OpenMP CPU workloads with sufficient bands. Each thread owns separately FFTW-allocated buffers; small band groups fall back to grid parallelism. KML/MKL/Sunway retain their previous execution path.
-- Create y-direction FFTW plans with one planner thread because callers already parallelize over x planes; restore the previous planner setting and retain x/z settings. Avoid nested grid OpenMP regions when called from the band region.
-- Apply the scalar CPU potential directly to the FFT bundle buffer to remove two full-grid copies per band.
-- Reorder nonlocal contractions for contiguous output and cached coefficients; precompute `|G+k|` and beta mappings; simplify exact phase multiplication; hoist FFT normalization.
-- Add six operator comparisons covering 4/16/17 bands, both FFT orders and two k-points, and a reproducible example at `examples/cpu_pw_bench/`.
+- FFT setup initializes threads before creating any plans. It explicitly selects the OMP thread count for X/Z plans and temporarily selects one thread for Y plans, avoiding the FFTW >=3.3.9 getter dependency.
+- Band workers restore their OpenMP active-level settings after execution. Float buffers use `fftwf_malloc`/`fftwf_free`; double buffers use `fftw_malloc`/`fftw_free`.
+- Both Intel Makefiles retain `__MKL`; the PW API GNU Makefile now links `-lfftw3_omp` before `-lfftw3`. KML/MKL/Sunway retain their previous band execution path.
+- Nonlocal contractions use contiguous output and cached coefficients; beta mappings and `|G+k|` are precomputed and FFT normalization is hoisted.
+- Operator tests cover 4/16/17 bands, both FFT orders, two k-points, distinct spin potentials and reuse of one operator. They create four-thread FFTW plans and enable two active OpenMP levels. Float-enabled builds include six additional cases.
+- The PR-specific benchmark was removed from `examples/` and moved to https://github.com/kris0717/abacus-cpu-project . New inputs call the single Gamma k-point case `Si8_single_kpt`, omit the ignored PW `gamma_only` option, and preserve taskset's mask with OpenMPI `--bind-to none`.
 
 ### Unit Tests and/or Case Tests for my changes
 ## Evidence
-**Before:** the initial candidate regressed on a small-band OMP=4 case. The new regression test originally missed the optimized branch after a band-count guard was added.
-**After:** all nine predefined local configurations improve versus the clean pinned baseline. A mutation halving the potential only in the parallel branch fails the four parallel test cases; the two fallback cases pass. Restoring production code passes all six cases.
 
-Exact commands run (from the repository root):
+**Before:** compilation with an FFTW header lacking the new getter fails. A GOMP probe with production-style four-thread plans and nested OpenMP enabled detects an active nested FFTW team (exit 86). A mutation using double allocation for float scratch is detected by the allocation probe (exit 87).
+
+**After:** official FFTW 3.3.8 header compilation passes; double Veff tests pass 6/6, float-enabled tests pass 12/12, and both probes pass. Related CTest targets pass 3/3; MPI=2/OMP=1 PW tests pass 53/53 on each rank. The single-k-point smoke converges within 1e-8 eV; the forced-unconverged run correctly exits 1 without a speedup.
+
+Exact commands from the ABACUS checkout:
+
 ```bash
-# These five executables were each run with OMP_NUM_THREADS=1, 2 and 4,
-# always with OPENBLAS_NUM_THREADS=1:
-build/source/source_pw/module_pwdft/kernels/test/MODULE_PW_Hamilt_Kernels_UTs --gtest_brief=1
-build/source/source_basis/module_pw/kernels/test/MODULE_PW_PW_Kernels_UTs --gtest_brief=1
-build/source/source_basis/module_pw/test_serial/MODULE_PW_basis_pw_k_serial --gtest_brief=1
-build/source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_veff --gtest_brief=1
-build/source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_meta --gtest_brief=1
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 mpirun -np 1 build/source/source_basis/module_pw/test/MODULE_PW_pw_test --gtest_brief=1
+cmake -S . -B build -DFETCHCONTENT_UPDATES_DISCONNECTED=ON
+cmake --build build -j4 --target abacus_pw_para MODULE_PW_op_pw_veff MODULE_PW_op_pw_meta MODULE_PW_pw_test MODULE_PW_basis_pw_k_serial
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ctest --test-dir build --output-on-failure -R '^(MODULE_PW_op_pw_veff|MODULE_PW_op_pw_meta|MODULE_PW_basis_pw_k_serial)$'
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 mpirun -np 2 build/source/source_basis/module_pw/test/MODULE_PW_pw_test --gtest_brief=1
-python3 examples/cpu_pw_bench/reproduce_abacus_bench.py --baseline ../abacus-baseline/build/abacus_pw_para --candidate build/abacus_pw_para --out ../abacus-cpu-project/data/final --omp 1 2 4 --reps 3
-python3 examples/cpu_pw_bench/reproduce_abacus_bench.py --baseline ../abacus-baseline/build/abacus_pw_para --candidate build/abacus_pw_para --out ../abacus-cpu-project/verification/unconverged --cases Si8_gamma --omp 1 --reps 1 --scf-nmax 1
-python3 tools/03_code_analysis/agent_governance_check.py --base 0d35f6f --head HEAD
+cmake -S . -B build-review-float -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_LCAO=OFF -DENABLE_ELPA=OFF -DENABLE_FLOAT_FFTW=ON -DBUILD_TESTING=ON -DCMAKE_PREFIX_PATH=/home/cuikaiqi/abacus-env -DCMAKE_EXE_LINKER_FLAGS=-L/home/cuikaiqi/abacus-env/lib -DFETCHCONTENT_UPDATES_DISCONNECTED=ON
+cmake --build build-review-float -j4 --target MODULE_PW_op_pw_veff
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 build-review-float/source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_veff --gtest_brief=1
+g++ -std=c++11 -fopenmp -D__FFTW3 -Isource -I/tmp/abacus-review-8697/fftw-3.3.8/api -fsyntax-only source/source_base/module_fft/fft_cpu.cpp
+cmake-format --check source/source_pw/module_pwdft/unittests/CMakeLists.txt
+python3 tools/03_code_analysis/agent_governance_check.py --base origin/develop --head HEAD
+build/abacus_pw_para --version
 ```
 
-Results: Hamilt kernels 17/17, PW kernels 3/3, serial basis 7/7 (one manual timer benchmark skipped), Veff 6/6, meta 1/1. MPI=1/OMP=2 PW tests 52/52 (one skipped); MPI=2/OMP=1 53/53. The forced-unconverged check correctly returns exit 1 and emits no speedup.
+Both Makefiles were dry-run checked with `make -n -B INTEL=OFF CXX=g++ GPU=OFF OPENMP=ON` and `INTEL=ON CXX=mpiicpc`. FFT/Veff syntax compilation passed with `__MKL`, `__KML` and `__SW` separately. The local executable reports `v3.11.0-beta16`.
 
-Environment: Intel i5-10200H, four physical cores/eight logical CPUs; Ubuntu 26.04.1; GCC 15.2.0; Release `-O3 -DNDEBUG`; FFTW 3.3.10, OpenBLAS 0.3.34, LibXC 7.2.2 and MPICH 4.3.2. Both executables use the same compiler/library configuration with LCAO/ELPA disabled. Baseline commit: `0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a`.
+Raw results, probe sources, exact benchmark commands and replies for all six review threads are recorded in https://github.com/kris0717/abacus-cpu-project/blob/main/MAINTAINER_REVIEW.md . The original nine-configuration measurements remain associated with their recorded commits in `data/final/`; they are not presented as a rerun of this revision. The new smoke checks validate execution and convergence.
 
-One warm-up per executable/configuration, three alternating paired repetitions, one MPI rank, physical-core pinning, `OPENBLAS_NUM_THREADS=1`. Times below are separate medians; speedups are medians of paired ratios and can differ from the ratio of medians.
-
-| Local case | OMP | Base wall(s) | Candidate wall(s) | Wall speedup | Veff speedup | Energy spread(eV) |
-|---|---:|---:|---:|---:|---:|---:|
-| Si2_80Ry_6k | 1 | 8.035 | 7.566 | 1.0673x | 1.0827x | 0.00e+00 |
-| Si2_80Ry_6k | 2 | 5.511 | 5.176 | 1.0648x | 1.0907x | 0.00e+00 |
-| Si2_80Ry_6k | 4 | 4.618 | 4.229 | 1.0958x | 1.1220x | 1.99e-13 |
-| Si8_60Ry_4k | 1 | 24.539 | 23.018 | 1.0748x | 1.1060x | 0.00e+00 |
-| Si8_60Ry_4k | 2 | 17.087 | 15.613 | 1.0944x | 1.1276x | 0.00e+00 |
-| Si8_60Ry_4k | 4 | 17.783 | 14.210 | 1.2514x | 1.3567x | 3.41e-13 |
-| Si8_gamma | 1 | 3.383 | 3.203 | 1.0586x | 1.1111x | 0.00e+00 |
-| Si8_gamma | 2 | 2.510 | 2.344 | 1.0722x | 1.1020x | 0.00e+00 |
-| Si8_gamma | 4 | 2.695 | 2.281 | 1.1606x | 1.3261x | 1.59e-12 |
-
-Raw inputs, logs, environment hashes, test output, mutation check and report: https://github.com/kris0717/abacus-cpu-project . These are fixed local example measurements, not a claim about external grading workloads or cross-device performance.
-
-Checks not run: CUDA/ROCm, LCAO, KML/MKL/Sunway builds and hardware-counter profiling. The band-parallel optimization is excluded on unverified FFT providers; GPU execution is excluded by the CPU type guard. Existing shared CPU FFT changes still need the usual upstream CI/backend review.
+Checks not run: full MKL/KML/Sunway, GPU and LCAO builds, hardware counters and a complete performance matrix for this revision. Syntax checks do not replace backend builds. The OpenMPI command composition was checked; actual local MPI runtime verification used MPICH.
 
 ### Governance Notes
-- INPUT/docs changes: no INPUT or public API change. The new example README documents scope, measurements, sources and exact reproduction steps; no user INPUT reference update is needed.
-- Core-module impact: CPU local/nonlocal PW operators and the shared CPU FFT implementation; MPI operator execution retains its existing per-band path. Scalar CPU fallback avoids copies; noncollinear operator flow is preserved while its CPU contraction is reordered.
-- Header dependencies: `<memory>` and `<vector>` directly own per-thread scratch buffers and introduce no additional project-layer dependency.
-- Exceptions requested: none. No new global dependency or access-control test hack; modified oversized `fft_cpu.cpp` shrinks.
+- INPUT/docs: no INPUT, physical model or public API change requiring an INPUT reference update. Benchmark documentation and reproduction steps are in the external repository, following the maintainer's requested scope.
+- Core impact: CPU local/nonlocal PW operators and shared CPU FFT setup. MPI operator execution retains its existing per-band path; GPU band execution is excluded by the CPU guard.
+- Headers: `<memory>`, `<vector>` and `<cstddef>` directly support scratch ownership and `std::size_t` without a new project-layer dependency.
+- Exceptions: none. No new global dependency or access-control test hack. Modified `fft_cpu.cpp` is now 500 lines.
 
 ## Merge Danger
+
 **Door:** two-way; revert the commits to restore the prior implementation.
 
 **Blast Radius:** CPU.
-The shared CPU FFT planner change also reaches other CPU FFT users, so normal numerical/backend CI review remains relevant. Local energy checks allow 1e-8 eV instead of claiming bit-identical results.
+Shared CPU FFT setup also reaches other CPU FFT users; normal upstream numerical and backend CI remains necessary.

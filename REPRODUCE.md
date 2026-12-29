@@ -28,7 +28,7 @@ cmake --build build -j4 --target abacus_pw_para MODULE_PW_op_pw_veff \
 
 非系统数学库须给两次配置传入相同 `-DCMAKE_PREFIX_PATH=<prefix>` 和匹配的
 `-DLibxc_DIR=<prefix>/lib/cmake/Libxc`。已有 baseline worktree 时复用它，不重复创建。
-详细说明见核心仓库 `examples/cpu_pw_bench/README.md`。
+详细说明见本仓库 `BENCHMARK.md`。
 
 ## 运行性能矩阵
 
@@ -59,10 +59,10 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
   build/source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_veff --gtest_brief=1
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 mpirun -np 2 \
   build/source/source_basis/module_pw/test/MODULE_PW_pw_test --gtest_brief=1
-python3 examples/cpu_pw_bench/reproduce_abacus_bench.py \
+python3 ../abacus-cpu-project/scripts/reproduce_abacus_bench.py \
   --baseline ../abacus-baseline/build/abacus_pw_para --candidate build/abacus_pw_para \
   --out ../abacus-cpu-project/verification/unconverged-reproduction \
-  --cases Si8_gamma --omp 1 --reps 1 --scf-nmax 1
+  --cases Si8_single_kpt --omp 1 --reps 1 --scf-nmax 1
 ```
 
 最后一条故意限制 SCF 迭代，应退出 1，显示 converged=False 和 speedup=None。
@@ -81,3 +81,7 @@ python3 -m venv .venv
 需 DejaVu Sans 和 Droid Sans Fallback 字体；Ubuntu 对应 `fonts-dejavu-core` 与
 `fonts-droid-fallback`。生成器从 `data/final/summary.json` 生成报告、演示 PDF、
 Markdown 源稿和 PNG/SVG 图表，不修改原始运行数据。
+
+历史 `Si8_gamma` 标签只表示单 Gamma k 点：PW 会将 `gamma_only` 重置为 false。
+新脚本使用 `Si8_single_kpt`，移除了该无效参数。OpenMPI 自动追加
+`--bind-to none`，让 `taskset` 保留物理核掩码；MPICH 不追加此参数。

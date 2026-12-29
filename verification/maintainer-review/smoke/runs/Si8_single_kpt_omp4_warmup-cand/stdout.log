@@ -1,0 +1,103 @@
+Info: Local MPI proc number: 1,OpenMP thread number: 4,Total thread number: 4,Local thread limit: 8
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta16
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: e9ca911 (Mon Dec 28 14:32:28 2026 +0800)
+
+ Tue Dec 29 14:14:27 2026
+ MAKE THE DIR         : OUT.Si8_single_kpt/
+ RUNNING WITH DEVICE  : CPU / Intel(R) Core(TM) i5-10200H CPU @ 2.40GHz (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+ UNIFORM GRID DIM          : 54 * 54 * 54
+ UNIFORM GRID DIM (BIG)    : 54 * 54 * 54
+ DONE(0.167711   SEC) : SYMMETRY
+ DONE(0.167717   SEC) : SETUP UNITCELL
+ DONE(0.307264   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       1               1           4             4             
+ ----------------------------------------------------------------
+ Use plane wave basis
+ ----------------------------------------------------------------
+ ELEMENT NATOM       
+ Si      8           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.324177   SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(0.33485    SEC) : LOCAL POTENTIAL
+ DONE(0.35719    SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 3.32657
+ DONE(0.37192    SEC) : INIT BASIS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(0.419736   SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ DS1   -8.51800230e+02   0.00000000e+00   4.9051e-01   0.41
+ DS2   -8.52271242e+02  -4.71012282e-01   9.4920e-03   0.25
+ DS3   -8.52288966e+02  -1.77239307e-02   3.7164e-04   0.27
+ DS4   -8.52290044e+02  -1.07769707e-03   4.9194e-04   0.33
+ DS5   -8.52290822e+02  -7.78500452e-04   1.9079e-05   0.24
+ DS6   -8.52290870e+02  -4.83503651e-05   7.3499e-06   0.32
+ DS7   -8.52290880e+02  -9.39165871e-06   1.2620e-07   0.24
+ DS8   -8.52290880e+02  -1.53412348e-07   2.1513e-08   0.33
+
+ TIME STATISTICS
+-------------------------------------------------------------------
+    CLASS_NAME           NAME        TIME/s  CALLS   AVG/s  PER/%  
+-------------------------------------------------------------------
+                   total             2.83   17       0.17   100.00 
+ Driver            atomic_world      2.83   1        2.83   100.00 
+ Driver            reading           0.03   1        0.03   1.05   
+ Symmetry          analy_sys         0.09   1        0.09   3.33   
+ PW_Basis_Sup      recip2real        0.05   28       0.00   1.80   
+ Relax_Driver      relax_driver      2.45   1        2.45   86.58  
+ ESolver_KS        runner            2.45   1        2.45   86.58  
+ ESolver_KS_PW     before_scf        0.05   1        0.05   1.69   
+ Potential         cal_veff          0.09   9        0.01   3.08   
+ H_Hartree_pw      v_hartree         0.05   9        0.01   1.68   
+ PW_Basis_Sup      real2recip        0.07   35       0.00   2.56   
+ PotXC             cal_veff          0.03   9        0.00   1.21   
+ XC_Functional     v_xc              0.03   9        0.00   1.17   
+ module_charge     cal_rhog_symm     0.13   9        0.01   4.62   
+ Symmetry          rhog_symmetry     0.08   9        0.01   2.78   
+ ESolver_KS        scf_loop          2.39   1        2.39   84.55  
+ ESolver_KS_PW     hamilt2rho_single 2.20   8        0.28   77.89  
+ HSolverPW         solve             2.08   8        0.26   73.74  
+ HSolverPW         solve_psik        1.82   8        0.23   64.33  
+ Diago_DavSubspace diag_once         1.77   8        0.22   62.71  
+ Diago_DavSubspace first             0.55   8        0.07   19.63  
+ Operator          hPsi              1.34   23       0.06   47.55  
+ Operator          veff_pw           1.23   23       0.05   43.36  
+ NonlocalWorkspace apply             0.11   23       0.00   4.00   
+ Diago_DavSubspace cal_elem          0.19   23       0.01   6.71   
+ Diago_DavSubspace cal_grad          0.99   15       0.07   35.16  
+ PW_Basis_K        recip2real        0.23   225      0.00   8.09   
+ Diago_DavSubspace last              0.04   8        0.01   1.59   
+ ElecStatePW       psiToRho          0.26   8        0.03   9.02   
+ module_charge     cal_drho          0.03   8        0.00   1.21   
+ Charge_Mixing     mix_rho           0.04   7        0.01   1.43   
+ Charge_Mixing     mix_rho_recip     0.04   7        0.01   1.25   
+-------------------------------------------------------------------
+
+
+ START  Time  : Tue Dec 29 14:14:27 2026
+ FINISH Time  : Tue Dec 29 14:14:30 2026
+ TOTAL  Time  : 3
+ SEE INFORMATION IN : OUT.Si8_single_kpt/

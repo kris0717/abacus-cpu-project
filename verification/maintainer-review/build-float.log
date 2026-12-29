@@ -1,0 +1,3 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object source/source_pw/module_pwdft/unittests/CMakeFiles/MODULE_PW_op_pw_veff.dir/__/op_pw_veff.cpp.o
+[2/3] Linking CXX executable source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_veff

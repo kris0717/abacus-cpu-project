@@ -1,0 +1,9 @@
+[0/2] Re-checking globbed directories...
+[1/9] Building CXX object source/source_pw/module_pwdft/CMakeFiles/module_pwdft.dir/op_pw_veff.cpp.o
+[2/9] Building CXX object source/source_pw/module_pwdft/unittests/CMakeFiles/MODULE_PW_op_pw_veff.dir/__/op_pw_veff.cpp.o
+[3/9] Linking CXX static library source/source_pw/module_dfpt/libmodule_dfpt.a
+[4/9] Linking CXX executable source/source_pw/module_pwdft/unittests/MODULE_PW_op_pw_veff
+[5/9] Building CXX object source/CMakeFiles/abacus_pw_para.dir/source_main/main.cpp.o
+[6/9] Building CXX object source/source_io/CMakeFiles/io_basic.dir/parse_args.cpp.o
+[7/9] Building CXX object source/CMakeFiles/driver.dir/source_main/driver.cpp.o
+[8/9] Linking CXX executable abacus_pw_para

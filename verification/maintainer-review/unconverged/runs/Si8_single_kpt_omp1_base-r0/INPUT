@@ -1,0 +1,11 @@
+INPUT_PARAMETERS
+suffix              Si8_single_kpt
+pseudo_dir          /home/cuikaiqi/repo/experiment/abacus-develop/tests/PP_ORB
+symmetry            1
+basis_type          pw
+ecutwfc             60
+scf_thr             1e-7
+scf_nmax            1
+ks_solver           dav_subspace
+device              cpu
+precision           double

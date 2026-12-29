@@ -1,0 +1,112 @@
+[32m[ SET UP TESTS ][0m
+[32m[ 2 processors are used. ][0m
+[32m============================[0m
+[32m=    PW MODULE TEST START  =[0m
+[32m============================[0m
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, 2 kpoints, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, 2 kpoints, check fft
+Current core has no plane waves! Please reduce the cores.
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, gamma kpoint, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, gamma kpoint, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, check fft between r & c
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, check fft between r & c
+Current core has no plane waves! Please reduce the cores.
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, 2 kpoints, check fft[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, 2 kpoints, check fft
+
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, gamma kpoint, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, gamma kpoint, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: false, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 1, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 1, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 2, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 2, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, full_pw: true, full_pw_dim: 1, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, full_pw: true, full_pw_dim: 2, check gcar,gdirect,gg,istot2ixy,ig2isz
+npw_per
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: false, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 1, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 1, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 2, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: false, full_pw: true, full_pw_dim: 2, check fft between complex and complex
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 0, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 0, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 1, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 1, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 2, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 1, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 2, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 0, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 0, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: on, xprime: true, full_pw: true, full_pw_dim: 1, check fft
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 1, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 1, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 2, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m dividemthd 2, gamma_only: off, xprime: true, full_pw: true, full_pw_dim: 2, check fft between complex and complex, reset ggecut to latecut
+[32m[    CASE  ][0m Temporary: test for pw_basis_big and pw_basis_k_big. (They should be removed in the future)
+[32m[    CASE  ][0m Temporary: test for pw_basis_big and pw_basis_k_big. (They should be removed in the future)
+[32m[    CASE  ][0m Test other codes
+[32m[    CASE  ][0m Test other codes
+
+[WARNING] 
+[WARNING] /home/cuikaiqi/repo/abacus-develop/build/_deps/googletest-src/googletest/src/gtest-death-test.cc:1153:: /home/cuikaiqi/repo/abacus-develop/build/_deps/googletest-src/googletest/src/gtest-death-test.cc:1153:: Death tests use fork(), which is unsafe particularly in a threaded context. For this test, Google Test detected 3 threads. See https://github.com/google/googletest/blob/main/docs/advanced.md#death-tests-and-threads for more explanation and suggested solutions, especially if this is the last message you see before your test times out.
+Death tests use fork(), which is unsafe particularly in a threaded context. For this test, Google Test detected 3 threads. See https://github.com/google/googletest/blob/main/docs/advanced.md#death-tests-and-threads for more explanation and suggested solutions, especially if this is the last message you see before your test times out.
+Current core has no plane waves! Please reduce the cores.
+No plane waves are available for this k-point across the whole pool. Please increase ecutwfc or check KPT settings.
+No plane waves are available for this k-point across the whole pool. Please increase ecutwfc or check KPT settings.
+Current core has no plane waves! Please reduce the cores.
+No plane waves are available for this k-point across the whole pool. Please increase ecutwfc or check KPT settings.
+No plane waves are available for this k-point across the whole pool. Please increase ecutwfc or check KPT settings.
+[32m[    CASE  ][0m [32m[    CASE  ][0m [32m[    CASE  ][0m [32m[    CASE  ][0m [32m[    CASE  ][0m dividemthd 3, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[32m[    CASE  ][0m dividemthd 3, gamma_only: off, check gcar,gdirect,gg,istot2ixy,ig2isz
+[==========] 53 tests from 2 test suites ran. (198 ms total)
+[  PASSED  ] 53 tests.
+[32m============================[0m
+[32m=     PW MODULE TEST END   =[0m
+[32m============================[0m
+[32m[ TEAR DOWN TESTS ][0m
+[==========] 53 tests from 2 test suites ran. (198 ms total)
+[  PASSED  ] 53 tests.

@@ -5,9 +5,9 @@
 
 ## 实现与规范检查
 
-已处理的关键问题包括：
+初版处理的关键问题包括：
 
-1. 算法专用 benchmark 迁到核心 `examples/cpu_pw_bench/`，补齐 README 与复现步骤。
+1. 初版在核心仓库提供 benchmark；maintainer 后续要求移出，现位于本仓库 `scripts/reproduce_abacus_bench.py` 与 [BENCHMARK.md](BENCHMARK.md)。
 2. 新增测试由四能带扩展为 4/16/17 能带与两种 FFT 顺序，覆盖四线程并行门槛。
 3. 私有 FFT 缓冲区改用每线程独立 `fftw_malloc`，满足新数组执行对齐要求。
 4. 基准明确检查 SCF 收敛，拒绝未收敛但退出成功的运行。
@@ -52,3 +52,10 @@ MPI PW 测试在 MPI=1/OMP=2 下为 52/52（1 skipped），MPI=2/OMP=1 下为 53
 
 本机未运行 GPU、LCAO 或其他 FFT 后端构建，也未测硬件计数器。固定硅自测输入
 不替代课程评分方的统一负载；每组仅三次实测，不主张统计显著性。
+
+## Maintainer review 后续修改
+
+PR #8697 的 6 个 review 线程（含 7 类修改要求）均已对应修改，逐条回复草稿与新验证见
+[MAINTAINER_REVIEW.md](MAINTAINER_REVIEW.md)。初版测量表保留历史 commit 的结果；
+`Si8_gamma` 实际是复杂 PW FFT 的单 Gamma k 点，新的输入名称为
+`Si8_single_kpt`。新 smoke run 与 float 测试不替代完整性能矩阵。

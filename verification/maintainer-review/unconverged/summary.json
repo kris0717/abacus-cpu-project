@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "cpu_physical_cores": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "logical_cpus": 8,
+    "baseline": {
+      "path": "/home/cuikaiqi/repo/experiment/abacus-baseline/build/abacus_pw_para",
+      "sha256": "5c679a47f8d6694c5610c347ff4e11eae566938ce1f865d3b7723f417f744b38"
+    },
+    "candidate": {
+      "path": "/home/cuikaiqi/repo/experiment/abacus-develop/build/abacus_pw_para",
+      "sha256": "a83cf557ae459907081d7807240defca240a4da49352bac0bf57becdf1f26833"
+    },
+    "mpi_command": [
+      "/home/cuikaiqi/abacus-env/bin/mpirun",
+      "-np",
+      "1"
+    ],
+    "omp": [
+      1
+    ],
+    "reps": 1,
+    "cases": [
+      "Si8_single_kpt"
+    ],
+    "scf_nmax": 1,
+    "energy_tolerance_eV": 1e-08,
+    "script_sha256": "78f78cd0778beaceea7575aff0ae9da02d0d66966bc07cf3b91462e8851fdcf6",
+    "pseudopotential_sha256": "6ab22ac0f3309ea597fc4a0c634d11b9c81e1c3a99d9d504eebee2b79a5d699b"
+  },
+  "passed": false,
+  "results": [
+    {
+      "case": "Si8_single_kpt",
+      "valid": false,
+      "omp": 1,
+      "reps": 1,
+      "baseline_wall_median_s": 1.7342,
+      "candidate_wall_median_s": 1.7454,
+      "wall_speedup_median_paired": null,
+      "baseline_veff_pw_median_s": 0.7,
+      "candidate_veff_pw_median_s": 0.66,
+      "veff_pw_speedup_median_paired": null,
+      "energy_eV": -851.8002296785,
+      "abs_delta_energy_eV": 0.0,
+      "baseline_wall_runs_s": [
+        1.7342
+      ],
+      "candidate_wall_runs_s": [
+        1.7454
+      ]
+    }
+  ]
+}

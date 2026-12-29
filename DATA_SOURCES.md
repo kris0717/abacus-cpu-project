@@ -24,7 +24,7 @@ Si2/Si8 硅金刚石原胞/常规胞几何和数值设置由实验脚本固定�
 它们不是外部下载数据，也不是评分方指定的官方 benchmark。
 晶格常数 10.2 bohr，Si2 cutoff 80 Ry/kmesh 6x6x6；Si8 cutoff 60 Ry/kmesh 4x4x4；
 gamma 版单 k 点。原子坐标、k 点、INPUT 在每个 run 目录中完整保存。
-脚本源码：https://github.com/kris0717/abacus-develop/blob/perf/cpu-pw-veff-nonlocal-vnl/examples/cpu_pw_bench/reproduce_abacus_bench.py
+脚本源码：https://github.com/kris0717/abacus-cpu-project/blob/main/scripts/reproduce_abacus_bench.py
 
 ## 原始测量数据
 

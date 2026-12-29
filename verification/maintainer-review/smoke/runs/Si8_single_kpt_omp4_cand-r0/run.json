@@ -1,0 +1,160 @@
+{
+  "run_id": "cand-r0",
+  "case": "Si8_single_kpt",
+  "omp": 4,
+  "cores": "0,1,2,3",
+  "binary": "/home/cuikaiqi/repo/experiment/abacus-develop/build/abacus_pw_para",
+  "returncode": 0,
+  "converged": true,
+  "wall_seconds": 1.8147,
+  "energy_eV": -852.2908799843214,
+  "veff_pw_seconds": 0.74,
+  "veff_pw_calls": 23,
+  "timers": {
+    "Driver:atomic_world": {
+      "seconds": 1.57,
+      "calls": 1,
+      "percent": 100.0
+    },
+    "Driver:reading": {
+      "seconds": 0.02,
+      "calls": 1,
+      "percent": 1.02
+    },
+    "Symmetry:analy_sys": {
+      "seconds": 0.05,
+      "calls": 1,
+      "percent": 3.05
+    },
+    "PW_Basis_Sup:recip2real": {
+      "seconds": 0.03,
+      "calls": 28,
+      "percent": 2.05
+    },
+    "Relax_Driver:relax_driver": {
+      "seconds": 1.37,
+      "calls": 1,
+      "percent": 87.59
+    },
+    "ESolver_KS:runner": {
+      "seconds": 1.37,
+      "calls": 1,
+      "percent": 87.59
+    },
+    "ESolver_KS_PW:before_scf": {
+      "seconds": 0.02,
+      "calls": 1,
+      "percent": 1.47
+    },
+    "Potential:cal_veff": {
+      "seconds": 0.05,
+      "calls": 9,
+      "percent": 2.87
+    },
+    "H_Hartree_pw:v_hartree": {
+      "seconds": 0.03,
+      "calls": 9,
+      "percent": 1.75
+    },
+    "PW_Basis_Sup:real2recip": {
+      "seconds": 0.04,
+      "calls": 35,
+      "percent": 2.25
+    },
+    "module_charge:cal_rhog_symm": {
+      "seconds": 0.07,
+      "calls": 9,
+      "percent": 4.39
+    },
+    "Symmetry:rhog_symmetry": {
+      "seconds": 0.04,
+      "calls": 9,
+      "percent": 2.51
+    },
+    "ESolver_KS:scf_loop": {
+      "seconds": 1.35,
+      "calls": 1,
+      "percent": 85.86
+    },
+    "ESolver_KS_PW:hamilt2rho_single": {
+      "seconds": 1.25,
+      "calls": 8,
+      "percent": 79.9
+    },
+    "HSolverPW:solve": {
+      "seconds": 1.19,
+      "calls": 8,
+      "percent": 75.91
+    },
+    "HSolverPW:solve_psik": {
+      "seconds": 1.05,
+      "calls": 8,
+      "percent": 66.98
+    },
+    "Diago_DavSubspace:diag_once": {
+      "seconds": 1.03,
+      "calls": 8,
+      "percent": 65.35
+    },
+    "Diago_DavSubspace:first": {
+      "seconds": 0.34,
+      "calls": 8,
+      "percent": 21.83
+    },
+    "Operator:hPsi": {
+      "seconds": 0.81,
+      "calls": 23,
+      "percent": 51.74
+    },
+    "Operator:veff_pw": {
+      "seconds": 0.74,
+      "calls": 23,
+      "percent": 47.4
+    },
+    "NonlocalWorkspace:apply": {
+      "seconds": 0.06,
+      "calls": 23,
+      "percent": 4.07
+    },
+    "Diago_DavSubspace:cal_elem": {
+      "seconds": 0.09,
+      "calls": 23,
+      "percent": 6.02
+    },
+    "Diago_DavSubspace:diag_zhegvx": {
+      "seconds": 0.02,
+      "calls": 23,
+      "percent": 1.14
+    },
+    "Diago_DavSubspace:cal_grad": {
+      "seconds": 0.57,
+      "calls": 15,
+      "percent": 36.2
+    },
+    "PW_Basis_K:recip2real": {
+      "seconds": 0.12,
+      "calls": 225,
+      "percent": 7.61
+    },
+    "Diago_DavSubspace:last": {
+      "seconds": 0.02,
+      "calls": 8,
+      "percent": 1.5
+    },
+    "ElecStatePW:psiToRho": {
+      "seconds": 0.13,
+      "calls": 8,
+      "percent": 8.42
+    },
+    "Charge_Mixing:mix_rho": {
+      "seconds": 0.02,
+      "calls": 7,
+      "percent": 1.5
+    },
+    "Charge_Mixing:mix_rho_recip": {
+      "seconds": 0.02,
+      "calls": 7,
+      "percent": 1.36
+    }
+  }
+}

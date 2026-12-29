@@ -1,0 +1,17 @@
+Agent governance check findings:
+- [WARNING] Header dependency review at source/source_pw/module_pwdft/op_pw_veff.h:10
+  Reason: Header diff adds an include dependency.
+  Suggested action: Confirm this include is needed by the header and does not introduce unnecessary or cyclic dependencies.
+  Exception allowed: yes
+- [WARNING] Header dependency review at source/source_pw/module_pwdft/op_pw_veff.h:11
+  Reason: Header diff adds an include dependency.
+  Suggested action: Confirm this include is needed by the header and does not introduce unnecessary or cyclic dependencies.
+  Exception allowed: yes
+- [WARNING] Header dependency review at source/source_pw/module_pwdft/op_pw_veff.h:12
+  Reason: Header diff adds an include dependency.
+  Suggested action: Confirm this include is needed by the header and does not introduce unnecessary or cyclic dependencies.
+  Exception allowed: yes
+- [WARNING] Documentation sync review at pull_request.body
+  Reason: Source changes have no docs change or explicit no-docs-needed statement.
+  Suggested action: Add documentation updates for behavior/interface changes, or state why documentation is not required.
+  Exception allowed: yes

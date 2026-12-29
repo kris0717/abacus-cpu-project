@@ -1,0 +1,54 @@
+CMake Warning at CMakeLists.txt:15 (message):
+  The build system now uses cmake_dependent_option extensively.
+
+  Many advanced options are now conditionally enabled based on their
+  dependencies; when dependency conditions are not met, the corresponding
+  options will beautomatically turned OFF and hidden in cmake-gui/ccmake.
+
+  Please review your configuration if you previously set these options
+  manually.
+
+
+-- Found git: attempting to get commit info...
+-- Current commit hash: e9ca911
+-- Last commit date: Mon Dec 28 14:32:28 2026 +0800
+-- Could NOT find GTest (missing: GTest_DIR)
+-- Setting up build information...
+ ===================================================================
+                       ABACUS Build Summary                         
+ ===================================================================
+ Build Type        : Release
+ Platform          : CPU
+ Compiler          : GNU 15.2.0
+ -------------------------------------------------------------------
+ MPI Support       : MPICH (MPI standard: 4.1)
+ CUDA-Aware MPI    : no (CUDA not enabled)
+ OpenMP Support    : yes (v4.5)
+ -------------------------------------------------------------------
+ LCAO Enabled      : False
+ -------------------------------------------------------------------
+ Math Libraries    : BLAS           = Generic BLAS
+                     FFTW           = yes (v3.3.10)
+                     ELPA           = no
+ Accelerators      : CUDA           = no
+                     HIP/ROCm       = no
+ Machine Learning  : MLALGO         = Disabled
+                     Torch          = no
+                     DeePMD         = no
+                     NEP            = no
+ Features          : Libxc          = yes (v7.2.2)
+                     LibRI          = no
+                     LibRI GPU      = OFF
+                     DFT-D4         = no
+                     JSON           = no
+                     PEXSI          = no
+                     CNPY           = no
+ -------------------------------------------------------------------
+ Build Testing     : ON
+ GoogleBench       : Disabled
+ ===================================================================
+-- Build info header configured: /home/cuikaiqi/repo/experiment/abacus-develop/build/source/source_io/build_info.h
+-- Building tests
+-- Configuring done (1.0s)
+-- Generating done (3.0s)
+-- Build files have been written to: /home/cuikaiqi/repo/experiment/abacus-develop/build

@@ -1,0 +1,4554 @@
+CMake Warning at CMakeLists.txt:15 (message):
+  The build system now uses cmake_dependent_option extensively.
+
+  Many advanced options are now conditionally enabled based on their
+  dependencies; when dependency conditions are not met, the corresponding
+  options will beautomatically turned OFF and hidden in cmake-gui/ccmake.
+
+  Please review your configuration if you previously set these options
+  manually.
+
+
+-- Found git: attempting to get commit info...
+-- Current commit hash: e9ca911
+-- Last commit date: Mon Dec 28 14:32:28 2026 +0800
+-- Could NOT find GTest (missing: GTest_DIR)
+-- Populating googletest
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/cuikaiqi/repo/experiment/abacus-develop/build-review-float/_deps/googletest-subbuild
+[0/7] Performing disconnected update step for 'googletest-populate'
+HEAD is now at 163739d Avoid using \w syntax in GoogleTest's RETest.ImplicitConstructorWorks test due to nonstandard POSIX
+[1/7] No patch_disconnected step for 'googletest-populate'
+[3/7] No configure step for 'googletest-populate'
+[4/7] No build step for 'googletest-populate'
+[5/7] No install step for 'googletest-populate'
+[6/7] No test step for 'googletest-populate'
+[7/7] Completed 'googletest-populate'
+-- Setting up build information...
+ ===================================================================
+                       ABACUS Build Summary                         
+ ===================================================================
+ Build Type        : Release
+ Platform          : CPU
+ Compiler          : GNU 15.2.0
+ -------------------------------------------------------------------
+ MPI Support       : MPICH (MPI standard: 4.1)
+ CUDA-Aware MPI    : no (CUDA not enabled)
+ OpenMP Support    : yes (v4.5)
+ -------------------------------------------------------------------
+ LCAO Enabled      : False
+ -------------------------------------------------------------------
+ Math Libraries    : BLAS           = Generic BLAS
+                     FFTW           = yes (v3.3.10)
+                     ELPA           = no
+ Accelerators      : CUDA           = no
+                     HIP/ROCm       = no
+ Machine Learning  : MLALGO         = Disabled
+                     Torch          = no
+                     DeePMD         = no
+                     NEP            = no
+ Features          : Libxc          = no
+                     LibRI          = no
+                     LibRI GPU      = OFF
+                     DFT-D4         = no
+                     JSON           = no
+                     PEXSI          = no
+                     CNPY           = no
+ -------------------------------------------------------------------
+ Build Testing     : ON
+ GoogleBench       : Disabled
+ ===================================================================
+-- Build info header configured: /home/cuikaiqi/repo/experiment/abacus-develop/build-review-float/source/source_io/build_info.h
+-- Building tests
+-- Configuring done (1.2s)
+CMake Warning at source/CMakeLists.txt:581 (add_executable):
+  Cannot generate a safe runtime search path for target abacus_pw_para
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_atom_basis_view because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/CMakeLists.txt:96 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_blkcyc because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/CMakeLists.txt:102 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_basis_flattened_indexing because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/CMakeLists.txt:106 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_container_ops_uts because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_container/ATen/ops/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_container_kernels_uts because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_container/ATen/kernels/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_CONTAINER_Unittests because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_container/test/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_additional_coverage because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:6 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_csr_reader because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:11 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_filename
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:16 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_net_force
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:21 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_matrix_overflow because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:26 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_complexmatrix_overflow because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:31 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_memory_budget because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:36 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_sph_bessel_workspace because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:41 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_shared_memory because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:49 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_reduce because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:74 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_common because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:80 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_domain_grid because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:106 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_omp_thread_guard because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:118 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_opt_dcsrch because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/unittests/CMakeLists.txt:120 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_bspline because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:4 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_polyint because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:9 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_lebedev_laikov because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:15 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_sphbes because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:19 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_math_sort
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:24 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_ylmreal because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:29 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_integral
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:35 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_ylmreal
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:40 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_chebyshev because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:46 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_chebyshev_mpi because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:51 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_erf_complex because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_math/unittests/CMakeLists.txt:57 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_blas_connector because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:4 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_atom_in
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:8 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_timer
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:12 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_tool_quit
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:16 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_tool_check because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:26 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_memory
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:37 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_global_function because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:39 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_vector3
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:49 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_matrix3
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:53 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_intarray
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:57 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_realarray
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:61 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_matrix
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:65 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_complexarray because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:69 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_complexmatrix because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:80 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_sph_bessel_recursive because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:84 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_mathzone
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:90 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_mathzone_add1 because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:94 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_gram_schmidt_orth because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:98 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_inverse_matrix because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:102 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_container
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:106 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_lapack_connector because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:111 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_opt_cg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:116 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_opt_tn
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:121 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_ylm
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:126 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_global_file because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:138 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_tool_title because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:149 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_element_basis_index because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:161 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_tool_threading because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:166 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_sph_bessel_tf because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:171 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_cubic_spline because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:176 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_math_lib_info because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:181 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_clebsch_gordan_coeff_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:186 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_assoc_laguerre_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:191 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_ndarray_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:196 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_formatter_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:201 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_binstream
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:206 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_sparse_matrix because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:211 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_file_reader because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test/CMakeLists.txt:216 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_ParaGlobal because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test_parallel/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_BASE_para_gemm
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test_parallel/CMakeLists.txt:23 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_parallel_device because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test_parallel/CMakeLists.txt:28 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_blacs_connector because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/test_parallel/CMakeLists.txt:50 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_KERNELS_Unittests because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/kernels/unittests/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_MIXING_unittests because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_mixing/test/CMakeLists.txt:2 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_DEVICE_Unittests because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_device/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_GRID_test_delley because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_grid/test/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_GRID_test_radial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_grid/test/CMakeLists.txt:6 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_GRID_test_partition because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_grid/test/CMakeLists.txt:9 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_GRID_test_batch because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_grid/test/CMakeLists.txt:12 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_world because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:2 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_collection because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:5 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_kmesh_world because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:9 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_pw_world because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:13 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_diag_world because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:16 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_rgrid_world because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:20 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_bgroup_world because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:24 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_matrix_world because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:28 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_mpi_func because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:32 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_setup because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:35 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_world_mpi because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:39 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_collection_mpi because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:45 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_mpi_func_mpi because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:52 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_BASE_para_setup_mpi because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_base/module_parallel/test/CMakeLists.txt:58 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_SYMMETRY_analysis because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_symmetry/test/CMakeLists.txt:5 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_SYMMETRY_symtrz because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_symmetry/test/CMakeLists.txt:9 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_SYMMETRY_rotation_spin because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_symmetry/test/CMakeLists.txt:13 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_SYMMETRY_rho_soc because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_symmetry/test/CMakeLists.txt:17 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_sltk_atom because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighbor/test/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_sltk_grid because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighbor/test/CMakeLists.txt:10 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_sltk_atom_arrange because files in some directories
+  may conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighbor/test/CMakeLists.txt:15 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_neighbor_search because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighlist/unittests/CMakeLists.txt:8 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_bin_manager because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighlist/unittests/CMakeLists.txt:20 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_allocator_and_list because files in some directories
+  may conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighlist/unittests/CMakeLists.txt:25 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_page_allocator because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/module_neighlist/unittests/CMakeLists.txt:30 (addtest)
+
+
+CMake Warning at source/source_cell/module_neighlist/unittests/CMakeLists.txt:44 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_mdcell_migrate_mpi because files in some directories
+  may conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at source/source_cell/module_neighlist/unittests/CMakeLists.txt:90 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_NEIGHBOR_mdcell_reader because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_cell_geometry because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_mdcell_cif_io because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:13 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_mdcell_adapter because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:37 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_orb_boundary_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:69 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_pp_upf201_so_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:75 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_index_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:88 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_klist_validation_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:93 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_species_malformed_test because files in some directories
+  may conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:106 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_atoms_malformed_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:119 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_atoms_helper_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:132 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_klist_para because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/unittests/CMakeLists.txt:146 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_stru_frame_io because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:50 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_read_pp
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:59 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_pseudo_nc
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:72 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_atom_pseudo because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:85 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_atom_spec
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:98 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_klist_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:112 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_reciprocal_grid_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:118 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_qlist_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:123 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_little_group_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:128 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_ParaKpoints because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:133 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:171 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_cal_ux_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:176 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_orb_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:181 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_update_cell_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:186 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_cell_tools_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:191 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_atom_species_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:196 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_read_atoms_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:201 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_index_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:206 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_print_cell_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:211 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_test_readpp because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:216 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_test_para because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:221 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_test_setupcell because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:226 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_SEP_TEST
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:237 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_SEP_CELL_TEST because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:247 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_magnetism
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:258 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CELL_cif_io
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test/CMakeLists.txt:263 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CELL_unitcell_test_pw because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_cell/test_pw/CMakeLists.txt:9 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PSI_Unittests
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_psi/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_charge_moments because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:10 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_band_window because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:15 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_ESTATE_pcc_0d
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:20 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_ESTATE_pcc_2d
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:26 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_ESTATE_pot_pcc
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:46 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_Elecstate_Op_UTs because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:53 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_occupy because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:66 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_fp_energy because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:71 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_print because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:76 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_base because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:87 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_pw because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:103 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_elecstate_energy because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:120 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_potentials_base because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:185 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_occ_matrix because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:187 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_occ_mixer because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:192 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_occ_comput because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:199 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_potentials_new because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:204 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_mixing_driver because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:289 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESTATE_u_ramping because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/unittests/CMakeLists.txt:296 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_rhog_io
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:12 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_charge
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:22 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_extra
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:28 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_tools
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:38 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_uspp
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:43 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_precond
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:48 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_drho
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:53 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CHARGE_drho_inner because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:59 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_mix_rho
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:64 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_mix
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:80 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_symm
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:95 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CHARGE_symm_detail because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:101 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CHARGE_atomic_inner because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:106 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_atomic
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:112 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_CHARGE_tau
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:118 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_CHARGE_parallel because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_estate/module_charge/unittests/CMakeLists.txt:148 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_vdwd3EvaluatorTest because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_vdw/test/CMakeLists.txt:5 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HAMILT_vdwTest
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_vdw/unittests/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_surchem_cal_epsilon because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_surchem/test/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_surchem_cal_pseudo because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_surchem/test/CMakeLists.txt:12 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_surchem_cal_totn because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_surchem/test/CMakeLists.txt:18 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_surchem_cal_vcav because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_surchem/test/CMakeLists.txt:23 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_surchem_cal_vel because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_surchem/test/CMakeLists.txt:51 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_sccs_cavity because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_sccs/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_sccs_parameters because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_sccs/test/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_sccs_poisson because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/module_sccs/test/CMakeLists.txt:8 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_ewald_dnrm2 because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HAMILT_ewald_rgen because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hamilt/test/CMakeLists.txt:4 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_radial_proj_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_proj/unittests/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_projgen_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_proj/unittests/CMakeLists.txt:6 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_onsite_proj_channels because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_proj/unittests/CMakeLists.txt:11 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_stress_ewa
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:6 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_pwdft_soc
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:27 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_dftu_base_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:48 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_test_dftu_pw_tools because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:84 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_structure_factor_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:89 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_pw_hybrid_source because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:122 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_nonlocal_maths because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:127 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_op_pw_meta
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:134 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_op_pw_veff
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:142 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_setup_dftu_pw because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:150 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_op_pw_exx
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:156 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_stress_exx
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:193 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_op_pw_vel
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:228 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_elecond
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/unittests/CMakeLists.txt:271 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  deltaspin_force_cpu_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/kernels/test/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  deltaspin_stress_cpu_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/kernels/test/CMakeLists.txt:4 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_Hamilt_Kernels_UTs because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/kernels/test/CMakeLists.txt:19 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target onsite_op_test
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_pwdft/kernels/test/CMakeLists.txt:31 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_OfDFT
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_ofdft/test/CMakeLists.txt:25 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_sto_func
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_stodft/unittests/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_Sto_Tool_UTs because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_stodft/unittests/CMakeLists.txt:11 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_Sto_Hamilt_UTs because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_stodft/unittests/CMakeLists.txt:16 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_Sto_HSolver_UTs because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_stodft/unittests/CMakeLists.txt:27 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_sto_wfc_output because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_stodft/unittests/CMakeLists.txt:61 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_session_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:104 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_pert_serial because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:109 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_rho_serial because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:114 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_phon_serial because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:119 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_DFPT_q0_serial
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:127 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_write_dyn_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:132 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_response_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:145 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_symm_serial because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:153 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_pw_data_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:162 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_kq_basis_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:168 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_stern_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:174 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DFPT_pw_run_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_dfpt/unittests/CMakeLists.txt:180 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_cn_solver
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_rt/unittests/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_td_observables because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_pw/module_rt/unittests/CMakeLists.txt:27 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_dav_subspace because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:34 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_lobpcg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:53 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_parak2d_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:85 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_bpcg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:90 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_cg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:96 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_cg_float because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:102 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_dav
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:108 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_dav_float because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:114 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_base
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:135 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_pw
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:140 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_ppcg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:253 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_diago_hs_parallel because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:338 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_HSOLVER_linear_trans because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/unittests/CMakeLists.txt:345 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_HSOLVER_linalg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_hsolver/module_linalg/unittests/CMakeLists.txt:21 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_NAO_smoothgen_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_nao/unittests/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_func
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:82 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_SNAP_model
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:87 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_SNAP_cg
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:90 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_SNAP_descriptor because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:93 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_SNAP_calculator because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:100 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_lj_forcefield because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:107 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_snap_forcefield because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:112 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_dp_forcefield because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:133 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_dp_aparam
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:140 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_nep_forcefield because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:149 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_fire
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:155 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_base
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:160 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_verlet
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:166 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_nhc because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:171 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_msst
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:177 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_lgv because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:184 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_final_step
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:191 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_MD_lj_forcefield_mpi because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:194 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_MD_base_mpi
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_md/unittests/CMakeLists.txt:219 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_grid_geometry because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_pw/test_serial/CMakeLists.txt:25 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_basis_pw_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_pw/test_serial/CMakeLists.txt:30 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_basis_pw_k_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_pw/test_serial/CMakeLists.txt:35 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_PW_pw_test
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_pw/test/CMakeLists.txt:2 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_PW_PW_Kernels_UTs because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_basis/module_pw/kernels/test/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESOLVER_dfpt_pw because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_esolver/CMakeLists.txt:43 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_ESOLVER_forcefields because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_esolver/unittests/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at source/source_io/CMakeLists.txt:195 (add_executable):
+  Cannot generate a safe runtime search path for target abacus_input_yaml
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_availability because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_parameter/test/CMakeLists.txt:3 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_domain because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_parameter/test/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_hsk_writer_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_hs/unittests/CMakeLists.txt:1 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_dense_text_body_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_hs/unittests/CMakeLists.txt:18 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_lat_r_csr_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_hs/unittests/CMakeLists.txt:22 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_input_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:77 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_item_serial because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:87 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_domain_reader because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:94 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_default because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:99 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_input_tool because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:105 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_rho_io
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:107 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_read_cube
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:113 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_system_variable_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/test_serial/CMakeLists.txt:118 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_write_bands
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:23 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_parse_command_line_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:33 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_spin_tag
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:36 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_wannier_spinor because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:38 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_dftu_dc_check because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:40 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_libxc_r_suffix because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:44 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_frame_append because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:47 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_provenance_header because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:49 (addtest)
+
+
+CMake Warning at source/source_io/unittests/CMakeLists.txt:55 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_error_mpi because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_test_para because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:138 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_exit_file_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:151 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_output_test
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:161 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_td_efield_io_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:166 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_td_vecpot_io_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:175 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_write_eig_occ_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:180 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_print_info
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:193 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_write_wfc_nao because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:203 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_write_orb_info because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:217 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_parse_args
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:222 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_test_read_input_sys because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:228 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_input_help_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:233 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_bessel_basis_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:239 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_output_log_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:244 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_wfc_pw_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:270 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_wf2rho_pw_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:281 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_write_wfc_pw_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:297 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_mulliken_test because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:327 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_orb_io_test
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:350 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_IO_write_dmk
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:360 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_read_wfc_nao_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:386 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_IO_write_elf_logic_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/unittests/CMakeLists.txt:432 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target MODULE_DOS_cal_dos
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_dos/unittests/CMakeLists.txt:12 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DOS_write_dos_pw because files in some directories may conflict with
+  libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_dos/unittests/CMakeLists.txt:17 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_DOS_write_pdos_text because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_io/module_dos/unittests/CMakeLists.txt:28 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_socket_ipi_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:7 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_socket_frame_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:10 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_socket_driver_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:20 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_line_search_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:36 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_matrix_methods_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:47 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_cg_base_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:50 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_relax_sync_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:62 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_lat_change_method_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:91 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_lattice_change_basic_test because files in some directories
+  may conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:98 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_lattice_change_cg_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:104 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_bfgs_basic_test because files in some directories may conflict
+  with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:111 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_bfgs2_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:117 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_basic_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:124 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_bfgs_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:130 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_methods_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:136 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_cg_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:154 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_sd_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:160 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_relax_history_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:166 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_relax_stru_io_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:168 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_ions_move_lbfgs_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:175 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_relax_nsync_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:186 (addtest)
+
+
+CMake Warning at cmake/Testing.cmake:58 (add_executable):
+  Cannot generate a safe runtime search path for target
+  MODULE_RELAX_relax_driver_test because files in some directories may
+  conflict with libraries in implicit directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-linux-gnu/15 may be hidden by files in:
+      /home/cuikaiqi/abacus-env/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  source/source_relax/unittests/CMakeLists.txt:210 (addtest)
+
+
+-- Generating done (2.8s)
+-- Build files have been written to: /home/cuikaiqi/repo/experiment/abacus-develop/build-review-float

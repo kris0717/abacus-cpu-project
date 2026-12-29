@@ -1,0 +1,4 @@
+FAILED Si8_single_kpt OMP=1 base r0: rc=0 converged=False
+FAILED Si8_single_kpt OMP=1 cand r0: rc=0 converged=False
+Si8_single_kpt OMP=1: base 1.734s cand 1.745s speedup None veff None |ΔE|=0.00e+00 eV
+Wrote /home/cuikaiqi/repo/experiment/abacus-cpu-project/verification/maintainer-review/unconverged/summary.md

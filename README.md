@@ -47,7 +47,7 @@ bash scripts/run_benchmark.sh ../abacus-develop ../abacus-baseline
 ```
 
 需要 Python 3、Linux taskset/lscpu、MPI，以及上游构建所需的数学库。
-核心仓库的 `examples/cpu_pw_bench/README.md` 给出完整构建与测试命令。
+本仓库的 `BENCHMARK.md` 给出完整构建与测试命令。
 本机使用 GCC 15.2.0、FFTW 3.3.10、OpenBLAS 0.3.34、LibXC 7.2.2、
 MPICH 4.3.2；两份程序均为 `-O3 -DNDEBUG` Release。
 
