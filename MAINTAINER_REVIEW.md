@@ -3,7 +3,7 @@
 发布的核心修改 commit：`3f95773`；原本地验证 commit：`c4c0de4`。二者代码树相同。
 
 对应 [Critsium-xy 的 review](https://github.com/deepmodeling/abacus-develop/pull/8697)。
-下列英文段落是逐条回复草稿，尚未发布到 GitHub。
+下列英文段落已逐条回复到 GitHub。
 
 | Review | 修改 | 验证 |
 | --- | --- | --- |

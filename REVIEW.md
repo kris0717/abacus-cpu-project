@@ -55,7 +55,7 @@ MPI PW 测试在 MPI=1/OMP=2 下为 52/52（1 skipped），MPI=2/OMP=1 下为 53
 
 ## Maintainer review 后续修改
 
-PR #8697 的 6 个 review 线程（含 7 类修改要求）均已对应修改，逐条回复草稿与新验证见
+PR #8697 的 6 个 review 线程（含 7 类修改要求）均已对应修改并逐条回复，新验证见
 [MAINTAINER_REVIEW.md](MAINTAINER_REVIEW.md)。初版测量表保留历史 commit 的结果；
 `Si8_gamma` 实际是复杂 PW FFT 的单 Gamma k 点，新的输入名称为
 `Si8_single_kpt`。新 smoke run 与 float 测试不替代完整性能矩阵。

@@ -29,6 +29,7 @@ other configurations
 - Nonlocal contractions use contiguous output and cached coefficients; beta mappings and `|G+k|` are precomputed and FFT normalization is hoisted.
 - Operator tests cover 4/16/17 bands, both FFT orders, two k-points, distinct spin potentials and reuse of one operator. They create four-thread FFTW plans and enable two active OpenMP levels. Float-enabled builds include six additional cases.
 - The PR-specific benchmark was removed from `examples/` and moved to https://github.com/kris0717/abacus-cpu-project . New inputs call the single Gamma k-point case `Si8_single_kpt`, omit the ignored PW `gamma_only` option, and preserve taskset's mask with OpenMPI `--bind-to none`.
+- The branch also carries the repository-wide Intel CI hotfix from #8708: Intel APT sources and cached package lists are removed before `apt-get update`, since oneAPI is preinstalled in the CI image. This only unblocks the Intel CI jobs and can be dropped once #8708 merges upstream.
 
 ### Unit Tests and/or Case Tests for my changes
 ## Evidence
@@ -36,6 +37,8 @@ other configurations
 **Before:** compilation with an FFTW header lacking the new getter fails. A GOMP probe with production-style four-thread plans and nested OpenMP enabled detects an active nested FFTW team (exit 86). A mutation using double allocation for float scratch is detected by the allocation probe (exit 87).
 
 **After:** official FFTW 3.3.8 header compilation passes; double Veff tests pass 6/6, float-enabled tests pass 12/12, and both probes pass. Related CTest targets pass 3/3; MPI=2/OMP=1 PW tests pass 53/53 on each rank. The single-k-point smoke converges within 1e-8 eV; the forced-unconverged run correctly exits 1 without a speedup.
+
+The prior Intel CI failure came from `apt.repos.intel.com` metadata, before compilation. The #8708 hotfix was pushed so the Intel build jobs can run again.
 
 Exact commands from the ABACUS checkout:
 
