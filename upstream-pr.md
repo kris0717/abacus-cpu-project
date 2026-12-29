@@ -58,7 +58,7 @@ build/abacus_pw_para --version
 
 Both Makefiles were dry-run checked with `make -n -B INTEL=OFF CXX=g++ GPU=OFF OPENMP=ON` and `INTEL=ON CXX=mpiicpc`. FFT/Veff syntax compilation passed with `__MKL`, `__KML` and `__SW` separately. The local executable reports `v3.11.0-beta16`.
 
-Raw results, probe sources, exact benchmark commands and replies for all six review threads are recorded in https://github.com/kris0717/abacus-cpu-project/blob/main/MAINTAINER_REVIEW.md . The original nine-configuration measurements remain associated with their recorded commits in `data/final/`; they are not presented as a rerun of this revision. The new smoke checks validate execution and convergence.
+Raw results, probe sources and exact benchmark commands are recorded in https://github.com/kris0717/abacus-cpu-project . The original nine-configuration measurements remain associated with their recorded commits in `data/final/`; they are not presented as a rerun of this revision. The new smoke checks validate execution and convergence.
 
 Checks not run: full MKL/KML/Sunway, GPU and LCAO builds, hardware counters and a complete performance matrix for this revision. Syntax checks do not replace backend builds. The OpenMPI command composition was checked; actual local MPI runtime verification used MPICH.
 
