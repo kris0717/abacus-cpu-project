@@ -3,3 +3,7 @@
 *.bundle binary
 data/final/runs/** -whitespace
 verification/*.log -whitespace
+
+# Preserve the supplementary logs and checksums on all platforms.
+data/Si2-cutoff/** -text -whitespace
+verification/recomputed.csv text eol=lf

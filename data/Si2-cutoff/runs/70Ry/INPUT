@@ -1,0 +1,11 @@
+INPUT_PARAMETERS
+suffix              Si2_80Ry_6k
+pseudo_dir          /opt/abacus/tests/PP_ORB
+symmetry            1
+basis_type          pw
+ecutwfc             70
+scf_thr             1e-7
+scf_nmax            100
+ks_solver           dav_subspace
+device              cpu
+precision           double

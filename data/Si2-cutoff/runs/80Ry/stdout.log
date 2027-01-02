@@ -1,0 +1,137 @@
+Info: Local MPI proc number: 1,OpenMP thread number: 1,Total thread number: 1,Local thread limit: 12
+                                                                                     
+                              ABACUS v3.10.1
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: d2933c7 (Wed Aug 19 11:33:47 2026 +0800)
+
+ Sat Jan  2 03:38:03 2027
+ MAKE THE DIR         : OUT.Si2_80Ry_6k/
+ RUNNING WITH DEVICE  : CPU / Intel(R) Core(TM) Ultra 9 185H
+ UNIFORM GRID DIM        : 45 * 45 * 45
+ UNIFORM GRID DIM(BIG)   : 45 * 45 * 45
+ DONE(4.22281    SEC) : SETUP UNITCELL
+ DONE(4.53718    SEC) : SYMMETRY
+ DONE(5.59984    SEC) : INIT K-POINTS
+ ---------------------------------------------------------
+ Self-consistent calculations for electrons
+ ---------------------------------------------------------
+ SPIN    KPOINTS         PROCESSORS  THREADS     
+ 1       16              1           1           
+ ---------------------------------------------------------
+ Use plane wave basis
+ ---------------------------------------------------------
+ ELEMENT NATOM       XC          
+ Si      2           
+ ---------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ---------------------------------------------------------
+ DONE(5.89417    SEC) : INIT PLANEWAVE
+ DONE(6.00904    SEC) : LOCAL POTENTIAL
+ DONE(6.05683    SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 11.1084
+ DONE(6.10729    SEC) : INIT BASIS
+ -------------------------------------------
+ SELF-CONSISTENT : 
+ -------------------------------------------
+ START CHARGE      : atomic
+ DONE(6.26779    SEC) : INIT SCF
+ ITER       ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ DS1     -2.15627429e+02   0.00000000e+00   6.4282e-02   3.56
+ DS2     -2.15673619e+02  -4.61903576e-02   1.5833e-03   1.19
+ DS3     -2.15675011e+02  -1.39210665e-03   2.3495e-05   1.68
+ DS4     -2.15675058e+02  -4.64151331e-05   2.4683e-07   1.67
+ DS5     -2.15675059e+02  -1.19911110e-06   1.6702e-08   1.79
+TIME STATISTICS
+----------------------------------------------------------------------------------
+       CLASS_NAME                  NAME             TIME/s  CALLS   AVG/s  PER/%  
+----------------------------------------------------------------------------------
+                        total                       21.46  17       1.26   100.00 
+ Driver                 reading                     3.18   1        3.18   14.81  
+ Input_Conv             Convert                     0.00   1        0.00   0.02   
+ Driver                 driver_line                 18.28  1        18.28  85.19  
+ UnitCell               check_tau                   0.00   1        0.00   0.00   
+ PW_Basis_Sup           setuptransform              0.00   1        0.00   0.02   
+ PW_Basis_Sup           distributeg                 0.00   1        0.00   0.00   
+ mymath                 heapsort                    0.00   150      0.00   0.02   
+ Charge_Mixing          init_mixing                 0.00   2        0.00   0.00   
+ Symmetry               analy_sys                   0.28   1        0.28   1.29   
+ PW_Basis_K             setuptransform              0.00   1        0.00   0.02   
+ PW_Basis_K             distributeg                 0.00   1        0.00   0.00   
+ PW_Basis               setup_struc_factor          0.00   1        0.00   0.01   
+ ppcell_vl              init_vloc                   0.00   1        0.00   0.01   
+ ppcell_vnl             init                        0.02   1        0.02   0.09   
+ ppcell_vnl             init_vnl                    0.01   1        0.01   0.04   
+ PSIInit                prepare_init                0.02   1        0.02   0.08   
+ psi_initializer_atomic initialize                  0.00   1        0.00   0.00   
+ psi_initializer_atomic initialize_only_once        0.00   1        0.00   0.00   
+ psi_initializer_atomic cal_ovlp_pswfcjlq           0.02   1        0.02   0.08   
+ Ions                   opt_ions                    12.58  1        12.58  58.60  
+ ESolver_KS_PW          runner                      12.52  1        12.52  58.34  
+ ESolver_KS_PW          before_scf                  0.10   1        0.10   0.47   
+ H_Ewald_pw             compute_ewald               0.00   1        0.00   0.00   
+ Charge                 set_rho_core                0.00   1        0.00   0.00   
+ Charge                 atomic_rho                  0.02   2        0.01   0.11   
+ PW_Basis_Sup           recip2real                  0.03   20       0.00   0.13   
+ PW_Basis_Sup           gathers_scatterp            0.00   20       0.00   0.02   
+ Potential              init_pot                    0.02   1        0.02   0.08   
+ Potential              update_from_charge          0.05   6        0.01   0.25   
+ Potential              cal_fixed_v                 0.00   1        0.00   0.01   
+ PotLocal               cal_fixed_v                 0.00   1        0.00   0.01   
+ Potential              cal_v_eff                   0.05   6        0.01   0.24   
+ H_Hartree_pw           v_hartree                   0.03   6        0.00   0.13   
+ PW_Basis_Sup           real2recip                  0.04   26       0.00   0.20   
+ PW_Basis_Sup           gatherp_scatters            0.00   26       0.00   0.01   
+ PotXC                  cal_v_eff                   0.02   6        0.00   0.11   
+ XC_Functional          v_xc                        0.02   6        0.00   0.10   
+ Potential              interpolate_vrs             0.00   6        0.00   0.00   
+ Symmetry               rhog_symmetry               0.06   7        0.01   0.29   
+ Symmetry               group fft grids             0.05   7        0.01   0.23   
+ PSIInit                initialize_psi              0.05   1        0.05   0.23   
+ Nonlocal               getvnl                      0.05   112      0.00   0.24   
+ pp_cell_vnl            getvnl                      0.05   112      0.00   0.24   
+ Structure_Factor       get_sk                      0.01   144      0.00   0.05   
+ psi_initializer_atomic init_psig                   0.04   16       0.00   0.20   
+ psi_initializer        random_t                    0.02   8        0.00   0.11   
+ psi_initializer_random random_t                    0.02   8        0.00   0.11   
+ ESolver_KS_PW          hamilt2density_single       9.69   6        1.62   45.17  
+ HSolverPW              solve                       9.60   6        1.60   44.74  
+ Diago_DavSubspace      diag_once                   8.13   96       0.08   37.90  
+ Diago_DavSubspace      first                       2.61   96       0.03   12.16  
+ DavSubspace            hpsi_func                   7.35   401      0.02   34.26  
+ Operator               hPsi                        7.35   401      0.02   34.25  
+ Operator               EkineticPW                  0.02   401      0.00   0.09   
+ Operator               VeffPW                      7.23   401      0.02   33.70  
+ PW_Basis_K             recip2real                  4.82   5167     0.00   22.45  
+ PW_Basis_K             gathers_scatterp            0.36   5167     0.00   1.69   
+ PW_Basis_K             real2recip                  3.28   3823     0.00   15.30  
+ PW_Basis_K             gatherp_scatters            0.08   3823     0.00   0.35   
+ Operator               NonlocalPW                  0.10   401      0.00   0.45   
+ Nonlocal               add_nonlocal_pp             0.04   401      0.00   0.19   
+ Diago_DavSubspace      cal_elem                    0.27   401      0.00   1.26   
+ Diago_DavSubspace      diag_zhegvx                 0.20   401      0.00   0.95   
+ Diago_DavSubspace      cal_grad                    5.03   305      0.02   23.46  
+ Diago_DavSubspace      check_update                0.00   305      0.00   0.00   
+ Diago_DavSubspace      last                        0.08   105      0.00   0.36   
+ Diago_DavSubspace      refresh                     0.01   9        0.00   0.04   
+ ElecStatePW            psiToRho                    1.30   6        0.22   6.05   
+ Charge_Mixing          get_drho                    0.01   6        0.00   0.07   
+ Charge_Mixing          inner_product_recip_rho     0.00   6        0.00   0.00   
+ Charge                 mix_rho                     0.01   4        0.00   0.04   
+ Charge                 Broyden_mixing              0.00   4        0.00   0.01   
+ Charge_Mixing          inner_product_recip_hartree 0.00   12       0.00   0.00   
+ ModuleIO               write_rhog                  0.34   1        0.34   1.57   
+ ESolver_KS_PW          after_scf                   1.86   1        1.86   8.66   
+ ModuleIO               write_istate_info           2.73   1        2.73   12.70  
+----------------------------------------------------------------------------------
+
+
+ START  Time  : Sat Jan  2 03:38:03 2027
+ FINISH Time  : Sat Jan  2 03:38:25 2027
+ TOTAL  Time  : 22
+ SEE INFORMATION IN : OUT.Si2_80Ry_6k/

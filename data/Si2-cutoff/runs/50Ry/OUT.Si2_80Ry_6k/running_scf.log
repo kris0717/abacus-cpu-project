@@ -1,0 +1,1083 @@
+                                                                                     
+                              ABACUS v3.10.1
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: d2933c7 (Wed Aug 19 11:33:47 2026 +0800)
+
+    Start Time is Sat Jan  2 03:37:23 2027
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.Si2_80Ry_6k/
+                           global_in_card = INPUT
+                               pseudo_dir = /opt/abacus/tests/PP_ORB/
+                              orbital_dir = 
+                                    DRANK = 1
+                                    DSIZE = 1
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Reading atom information in unitcell:                              |
+ | From the input file and the structure file we know the number of   |
+ | different elments in this unitcell, then we list the detail        |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+ READING UNITCELL INFORMATION
+                                    ntype = 1
+                  lattice constant (Bohr) = 10.2
+              lattice constant (Angstrom) = 5.39761
+
+ READING ATOM TYPE 1
+                               atom label = Si
+                      L=0, number of zeta = 1
+                      L=1, number of zeta = 1
+                      L=2, number of zeta = 1
+             number of atom for this type = 2
+
+                        TOTAL ATOM NUMBER = 2
+CARTESIAN COORDINATES ( UNIT =      10.200000000000 Bohr ).
+    atom                   x                   y                   z     mag                  vx                  vy                  vz
+tauc_Si1            0.0000000000        0.0000000000        0.0000000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si2            0.2500000000        0.2500000000        0.2500000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+
+
+
+                          Volume (Bohr^3) = 265.302
+                             Volume (A^3) = 39.3137
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+                   +0                +0.5                +0.5
+                 +0.5                  +0                +0.5
+                 +0.5                +0.5                  +0
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+                   -1                  +1                  +1
+                   +1                  -1                  +1
+                   +1                  +1                  -1
+ The esolver type has been set to : ksdft_pw
+
+ RUNNING WITH DEVICE  : CPU / Intel(R) Core(TM) Ultra 9 185H
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Reading pseudopotentials files:                                    |
+ | The pseudopotential file is in UPF format. The 'NC' indicates that |
+ | the type of pseudopotential is 'norm conserving'. Functional of    |
+ | exchange and correlation is decided by 4 given parameters in UPF   |
+ | file.  We also read in the 'core correction' if there exists.      |
+ | Also we can read the valence electrons number and the maximal      |
+ | angular momentum used in this pseudopotential. We also read in the |
+ | trail wave function, trail atomic density and local-pseudopotential|
+ | on logrithmic grid. The non-local pseudopotential projector is also|
+ | read in if there is any.                                           |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+                PAO radial cut off (Bohr) = 15
+
+ Read in pseudopotential file is Si.pz-vbc.UPF
+                     pseudopotential type = NC
+          exchange-correlation functional = PZ
+                 nonlocal core correction = 0
+                        valence electrons = 4
+                                     lmax = 1
+                           number of zeta = 2
+                     number of projectors = 2
+                           L of projector = 0
+                           L of projector = 1
+     initial pseudo atomic orbital number = 8
+
+ SETUP THE ELECTRONS NUMBER
+            electron number of element Si = 4
+      total electron number of element Si = 8
+            AUTOSET number of electrons:  = 8
+                           occupied bands = 4
+                                   NBANDS = 14
+                                   NLOCAL = 18
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup plane waves of charge/potential:                             |
+ | Use the energy cutoff and the lattice vectors to generate the      |
+ | dimensions of FFT grid. The number of FFT grid on each processor   |
+ | is 'nrxx'. The number of plane wave basis in reciprocal space is   |
+ | different for charege/potential and wave functions. We also set    |
+ | the 'sticks' for the parallel of FFT. The number of plane waves    |
+ | is 'npw' in each processor.                                        |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP THE PLANE WAVE BASIS
+ energy cutoff for charge/potential (unit:Ry) = 200
+            fft grid for charge/potential = [ 36, 36, 36 ]
+                        fft grid division = [ 1, 1, 1 ]
+        big fft grid for charge/potential = [ 36, 36, 36 ]
+                                     nbxx = 46656
+                                     nrxx = 46656
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+                    number of plane waves = 12627
+                         number of sticks = 721
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1            721          12627
+ --------------- sum -------------------
+        1            721          12627
+                            number of |g| = 177
+                                  max |g| = 524
+                                  min |g| = 0
+ DONE : SETUP UNITCELL Time : 3.69558 (SEC)
+
+
+----------- Double Check Mixing Parameters Begin ------------
+mixing_type: broyden
+mixing_beta: 0.8
+mixing_gg0: 1
+mixing_gg0_min: 0.1
+mixing_ndim: 8
+----------- Double Check Mixing Parameters End ------------
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Doing symmetry analysis:                                           |
+ | We calculate the norm of 3 vectors and the angles between them,    |
+ | the type of Bravais lattice is given. We can judge if the unticell |
+ | is a primitive cell. Finally we give the point group operation for |
+ | this unitcell. We use the point group operations to do symmetry |
+ | analysis on given k-point mesh and the charge density.             |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+ LATTICE VECTORS: (CARTESIAN COORDINATE: IN UNIT OF A0)
+                   +0                +0.5                +0.5
+                 +0.5                  +0                +0.5
+                 +0.5                +0.5                  +0
+                       right hand lattice = 1
+                                   NORM_A = 0.707107
+                                   NORM_B = 0.707107
+                                   NORM_C = 0.707107
+                           ALPHA (DEGREE) = 60
+                           BETA  (DEGREE) = 60
+                           GAMMA (DEGREE) = 60
+
+ The lattice vectors have been changed (STRU_SIMPLE.cif)
+
+(for optimal symmetric configuration:)
+                             BRAVAIS TYPE = 3
+                     BRAVAIS LATTICE NAME = 03. Cubic F (face-centered)
+                                    ibrav = 3
+                                    IBRAV = 3
+                                  BRAVAIS = FACE CENTERED CUBIC
+                       LATTICE CONSTANT A = 1
+Original cell was already a primitive cell.
+                        ROTATION MATRICES = 48
+              PURE POINT GROUP OPERATIONS = 24
+                   SPACE GROUP OPERATIONS = 48
+                                       C2 = 3
+                                       C3 = 8
+                                       C4 = 0
+                                       C6 = 0
+                                       S1 = 6
+                                       S3 = 0
+                                       S4 = 6
+                                       S6 = 0
+                              POINT GROUP = T_d
+               POINT GROUP IN SPACE GROUP = O_h
+ DONE : SYMMETRY Time : 4.11838 (SEC)
+
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup K-points                                                     |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 216
+                       right hand lattice = 1
+(for reciprocal lattice: )
+                             BRAVAIS TYPE = 2
+                     BRAVAIS LATTICE NAME = 02. Cubic I (body-centered)
+                                    ibrav = 2
+                       right hand lattice = 1
+(for k-lattice: )
+                             BRAVAIS TYPE = 2
+                     BRAVAIS LATTICE NAME = 02. Cubic I (body-centered)
+                                    ibrav = 2
+                       right hand lattice = 1
+                        ROTATION MATRICES = 48
+                               nkstot_ibz = 16
+K-POINTS REDUCTION ACCORDING TO SYMMETRY
+     IBZ    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT  ibz2bz
+       1  0.00000000  0.00000000  0.00000000  0.0046       0
+       2  0.16666667  0.16666667  0.16666667  0.0370       1
+       3  0.33333333  0.33333333  0.33333333  0.0370       2
+       4  0.50000000  0.50000000  0.50000000  0.0185       3
+       5  0.16666667  0.16666667  0.00000000  0.0278       7
+       6  0.33333333  0.16666667  0.33333333  0.1111       8
+       7  0.50000000  0.50000000  0.33333333  0.1111       9
+       8  0.50000000  0.33333333  0.33333333  0.1111      10
+       9  0.33333333  0.16666667  0.16666667  0.0556      11
+      10  0.33333333  0.33333333  0.00000000  0.0278      14
+      11  0.50000000  0.50000000  0.16666667  0.1111      15
+      12 -0.33333333  0.33333333  0.33333333  0.0556      16
+      13  0.50000000  0.50000000  0.00000000  0.0139      21
+      14  0.50000000  0.33333333  0.16666667  0.1111      51
+      15 -0.33333333  0.50000000  0.33333333  0.1111      52
+      16 -0.16666667  0.50000000  0.33333333  0.0556      58
+
+                               nkstot now = 16
+K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0046
+       2  0.16666667  0.16666667  0.16666667  0.0370
+       3  0.33333333  0.33333333  0.33333333  0.0370
+       4  0.50000000  0.50000000  0.50000000  0.0185
+       5  0.16666667  0.16666667  0.00000000  0.0278
+       6  0.33333333  0.16666667  0.33333333  0.1111
+       7  0.50000000  0.50000000  0.33333333  0.1111
+       8  0.50000000  0.33333333  0.33333333  0.1111
+       9  0.33333333  0.16666667  0.16666667  0.0556
+      10  0.33333333  0.33333333  0.00000000  0.0278
+      11  0.50000000  0.50000000  0.16666667  0.1111
+      12 -0.33333333  0.33333333  0.33333333  0.0556
+      13  0.50000000  0.50000000  0.00000000  0.0139
+      14  0.50000000  0.33333333  0.16666667  0.1111
+      15 -0.33333333  0.50000000  0.33333333  0.1111
+      16 -0.16666667  0.50000000  0.33333333  0.0556
+
+
+           k-point number in this process = 16
+       minimum distributed K point number = 16
+starsize: 1
+isym: 0 ks_vec: 0 0 0
+starsize: 8
+isym: 0 ks_vec: 0.166667 0.166667 0.166667
+isym: 1 ks_vec: -0.166667 0 0
+isym: 2 ks_vec: 0 -0.166667 0
+isym: 6 ks_vec: 0 0 -0.166667
+isym: 24 ks_vec: -0.166667 -0.166667 -0.166667
+isym: 25 ks_vec: 0.166667 0 0
+isym: 26 ks_vec: 0 0.166667 0
+isym: 30 ks_vec: 0 0 0.166667
+starsize: 8
+isym: 0 ks_vec: 0.333333 0.333333 0.333333
+isym: 1 ks_vec: -0.333333 0 0
+isym: 2 ks_vec: 0 -0.333333 0
+isym: 6 ks_vec: 0 0 -0.333333
+isym: 24 ks_vec: -0.333333 -0.333333 -0.333333
+isym: 25 ks_vec: 0.333333 0 0
+isym: 26 ks_vec: 0 0.333333 0
+isym: 30 ks_vec: 0 0 0.333333
+starsize: 4
+isym: 0 ks_vec: 0.5 0.5 0.5
+isym: 1 ks_vec: 0.5 0 0
+isym: 2 ks_vec: 0 0.5 0
+isym: 6 ks_vec: 0 0 0.5
+starsize: 6
+isym: 0 ks_vec: 0.166667 0.166667 0
+isym: 1 ks_vec: -0.166667 0 -0.166667
+isym: 2 ks_vec: 0 -0.166667 -0.166667
+isym: 3 ks_vec: -0.166667 -0.166667 0
+isym: 4 ks_vec: 0.166667 0 0.166667
+isym: 5 ks_vec: 0 0.166667 0.166667
+starsize: 24
+isym: 0 ks_vec: 0.333333 0.166667 0.333333
+isym: 1 ks_vec: -0.166667 0.166667 0.166667
+isym: 2 ks_vec: -0.166667 -0.333333 0
+isym: 3 ks_vec: 0 -0.333333 -0.166667
+isym: 4 ks_vec: 0.333333 0.333333 0.166667
+isym: 5 ks_vec: -0.333333 0 -0.166667
+isym: 6 ks_vec: -0.166667 0 -0.333333
+isym: 7 ks_vec: 0 -0.166667 -0.333333
+isym: 8 ks_vec: 0.166667 0.166667 -0.166667
+isym: 18 ks_vec: -0.333333 -0.166667 0
+isym: 19 ks_vec: 0.166667 -0.166667 0.166667
+isym: 20 ks_vec: 0.166667 0.333333 0.333333
+isym: 24 ks_vec: -0.333333 -0.166667 -0.333333
+isym: 25 ks_vec: 0.166667 -0.166667 -0.166667
+isym: 26 ks_vec: 0.166667 0.333333 0
+isym: 27 ks_vec: 0 0.333333 0.166667
+isym: 28 ks_vec: -0.333333 -0.333333 -0.166667
+isym: 29 ks_vec: 0.333333 0 0.166667
+isym: 30 ks_vec: 0.166667 0 0.333333
+isym: 31 ks_vec: 0 0.166667 0.333333
+isym: 32 ks_vec: -0.166667 -0.166667 0.166667
+isym: 42 ks_vec: 0.333333 0.166667 0
+isym: 43 ks_vec: -0.166667 0.166667 -0.166667
+isym: 44 ks_vec: -0.166667 -0.333333 -0.333333
+starsize: 24
+isym: 0 ks_vec: 0.5 0.5 0.333333
+isym: 1 ks_vec: 0.5 0 -0.166667
+isym: 2 ks_vec: 0 0.5 -0.166667
+isym: 3 ks_vec: -0.166667 0.5 0
+isym: 4 ks_vec: 0.5 0.333333 0.5
+isym: 5 ks_vec: -0.333333 0.166667 0.166667
+isym: 6 ks_vec: 0.166667 0.166667 -0.333333
+isym: 7 ks_vec: -0.166667 0 0.5
+isym: 8 ks_vec: 0 -0.166667 0.5
+isym: 9 ks_vec: 0.5 -0.166667 0
+isym: 10 ks_vec: 0.166667 -0.333333 0.166667
+isym: 11 ks_vec: 0.333333 0.5 0.5
+isym: 24 ks_vec: 0.5 0.5 -0.333333
+isym: 25 ks_vec: 0.5 0 0.166667
+isym: 26 ks_vec: 0 0.5 0.166667
+isym: 27 ks_vec: 0.166667 0.5 0
+isym: 28 ks_vec: 0.5 -0.333333 0.5
+isym: 29 ks_vec: 0.333333 -0.166667 -0.166667
+isym: 30 ks_vec: -0.166667 -0.166667 0.333333
+isym: 31 ks_vec: 0.166667 0 0.5
+isym: 32 ks_vec: 0 0.166667 0.5
+isym: 33 ks_vec: 0.5 0.166667 0
+isym: 34 ks_vec: -0.166667 0.333333 -0.166667
+isym: 35 ks_vec: -0.333333 0.5 0.5
+starsize: 24
+isym: 0 ks_vec: 0.5 0.333333 0.333333
+isym: 1 ks_vec: -0.333333 0.166667 0
+isym: 2 ks_vec: -0.166667 0.5 -0.166667
+isym: 6 ks_vec: 0 0.166667 -0.333333
+isym: 7 ks_vec: -0.166667 -0.166667 0.5
+isym: 8 ks_vec: 0.166667 0 -0.333333
+isym: 9 ks_vec: -0.333333 0 0.166667
+isym: 10 ks_vec: 0 -0.333333 0.166667
+isym: 11 ks_vec: 0.333333 0.333333 0.5
+isym: 12 ks_vec: 0.166667 -0.333333 0
+isym: 13 ks_vec: 0.333333 0.5 0.333333
+isym: 14 ks_vec: 0.5 -0.166667 -0.166667
+isym: 24 ks_vec: 0.5 -0.333333 -0.333333
+isym: 25 ks_vec: 0.333333 -0.166667 0
+isym: 26 ks_vec: 0.166667 0.5 0.166667
+isym: 30 ks_vec: 0 -0.166667 0.333333
+isym: 31 ks_vec: 0.166667 0.166667 0.5
+isym: 32 ks_vec: -0.166667 0 0.333333
+isym: 33 ks_vec: 0.333333 0 -0.166667
+isym: 34 ks_vec: 0 0.333333 -0.166667
+isym: 35 ks_vec: -0.333333 -0.333333 0.5
+isym: 36 ks_vec: -0.166667 0.333333 0
+isym: 37 ks_vec: -0.333333 0.5 -0.333333
+isym: 38 ks_vec: 0.5 0.166667 0.166667
+starsize: 12
+isym: 0 ks_vec: 0.333333 0.166667 0.166667
+isym: 1 ks_vec: -0.166667 0.166667 0
+isym: 2 ks_vec: -0.166667 -0.333333 -0.166667
+isym: 6 ks_vec: 0 0.166667 -0.166667
+isym: 7 ks_vec: -0.166667 -0.166667 -0.333333
+isym: 8 ks_vec: 0.166667 0 -0.166667
+isym: 9 ks_vec: -0.166667 0 0.166667
+isym: 10 ks_vec: 0 -0.166667 0.166667
+isym: 11 ks_vec: 0.166667 0.166667 0.333333
+isym: 12 ks_vec: 0.166667 -0.166667 0
+isym: 13 ks_vec: 0.166667 0.333333 0.166667
+isym: 14 ks_vec: -0.333333 -0.166667 -0.166667
+starsize: 6
+isym: 0 ks_vec: 0.333333 0.333333 0
+isym: 1 ks_vec: -0.333333 0 -0.333333
+isym: 2 ks_vec: 0 -0.333333 -0.333333
+isym: 3 ks_vec: -0.333333 -0.333333 0
+isym: 4 ks_vec: 0.333333 0 0.333333
+isym: 5 ks_vec: 0 0.333333 0.333333
+starsize: 24
+isym: 0 ks_vec: 0.5 0.5 0.166667
+isym: 1 ks_vec: 0.5 0 -0.333333
+isym: 2 ks_vec: 0 0.5 -0.333333
+isym: 3 ks_vec: -0.333333 0.5 0
+isym: 4 ks_vec: 0.5 0.166667 0.5
+isym: 5 ks_vec: -0.166667 0.333333 0.333333
+isym: 6 ks_vec: 0.333333 0.333333 -0.166667
+isym: 7 ks_vec: -0.333333 0 0.5
+isym: 8 ks_vec: 0 -0.333333 0.5
+isym: 9 ks_vec: 0.5 -0.333333 0
+isym: 10 ks_vec: 0.333333 -0.166667 0.333333
+isym: 11 ks_vec: 0.166667 0.5 0.5
+isym: 24 ks_vec: 0.5 0.5 -0.166667
+isym: 25 ks_vec: 0.5 0 0.333333
+isym: 26 ks_vec: 0 0.5 0.333333
+isym: 27 ks_vec: 0.333333 0.5 0
+isym: 28 ks_vec: 0.5 -0.166667 0.5
+isym: 29 ks_vec: 0.166667 -0.333333 -0.333333
+isym: 30 ks_vec: -0.333333 -0.333333 0.166667
+isym: 31 ks_vec: 0.333333 0 0.5
+isym: 32 ks_vec: 0 0.333333 0.5
+isym: 33 ks_vec: 0.5 0.333333 0
+isym: 34 ks_vec: -0.333333 0.166667 -0.333333
+isym: 35 ks_vec: -0.166667 0.5 0.5
+starsize: 12
+isym: 0 ks_vec: -0.333333 0.333333 0.333333
+isym: 1 ks_vec: -0.333333 0.333333 0
+isym: 2 ks_vec: -0.333333 0.333333 -0.333333
+isym: 6 ks_vec: 0 0.333333 -0.333333
+isym: 7 ks_vec: -0.333333 -0.333333 0.333333
+isym: 8 ks_vec: 0.333333 0 -0.333333
+isym: 9 ks_vec: -0.333333 0 0.333333
+isym: 10 ks_vec: 0 -0.333333 0.333333
+isym: 11 ks_vec: 0.333333 0.333333 -0.333333
+isym: 12 ks_vec: 0.333333 -0.333333 0
+isym: 13 ks_vec: 0.333333 -0.333333 0.333333
+isym: 14 ks_vec: 0.333333 -0.333333 -0.333333
+starsize: 3
+isym: 0 ks_vec: 0.5 0.5 0
+isym: 1 ks_vec: 0.5 0 0.5
+isym: 2 ks_vec: 0 0.5 0.5
+starsize: 24
+isym: 0 ks_vec: 0.5 0.333333 0.166667
+isym: 1 ks_vec: -0.333333 0.166667 -0.166667
+isym: 2 ks_vec: -0.166667 0.5 -0.333333
+isym: 3 ks_vec: -0.333333 0.5 -0.166667
+isym: 4 ks_vec: 0.5 0.166667 0.333333
+isym: 5 ks_vec: -0.166667 0.333333 0.166667
+isym: 6 ks_vec: 0.166667 0.333333 -0.166667
+isym: 7 ks_vec: -0.333333 -0.166667 0.5
+isym: 8 ks_vec: 0.166667 -0.166667 -0.333333
+isym: 9 ks_vec: -0.333333 -0.166667 0.166667
+isym: 10 ks_vec: 0.166667 -0.166667 0.333333
+isym: 11 ks_vec: 0.166667 0.333333 0.5
+isym: 12 ks_vec: 0.333333 -0.166667 0.166667
+isym: 13 ks_vec: 0.166667 0.5 0.333333
+isym: 14 ks_vec: 0.5 -0.333333 -0.166667
+isym: 15 ks_vec: -0.166667 -0.333333 0.5
+isym: 16 ks_vec: 0.333333 0.166667 -0.166667
+isym: 17 ks_vec: -0.166667 0.166667 -0.333333
+isym: 18 ks_vec: -0.166667 0.166667 0.333333
+isym: 19 ks_vec: -0.166667 -0.333333 0.166667
+isym: 20 ks_vec: 0.333333 0.166667 0.5
+isym: 21 ks_vec: 0.5 -0.166667 -0.333333
+isym: 22 ks_vec: 0.333333 0.5 0.166667
+isym: 23 ks_vec: 0.166667 -0.333333 -0.166667
+starsize: 24
+isym: 0 ks_vec: -0.333333 0.5 0.333333
+isym: 1 ks_vec: 0.5 0.166667 -0.166667
+isym: 2 ks_vec: -0.166667 0.333333 -0.333333
+isym: 3 ks_vec: -0.333333 0.333333 -0.166667
+isym: 4 ks_vec: -0.333333 0.333333 0.5
+isym: 5 ks_vec: -0.333333 0.333333 0.166667
+isym: 6 ks_vec: 0.166667 0.333333 -0.333333
+isym: 7 ks_vec: -0.333333 -0.166667 0.333333
+isym: 8 ks_vec: 0.166667 -0.166667 0.5
+isym: 9 ks_vec: 0.5 -0.166667 0.166667
+isym: 10 ks_vec: 0.166667 -0.333333 0.333333
+isym: 11 ks_vec: 0.333333 0.5 -0.333333
+isym: 12 ks_vec: 0.333333 -0.333333 0.166667
+isym: 13 ks_vec: 0.333333 -0.333333 0.5
+isym: 14 ks_vec: 0.333333 -0.333333 -0.166667
+isym: 15 ks_vec: -0.166667 -0.333333 0.333333
+isym: 16 ks_vec: 0.333333 0.166667 -0.333333
+isym: 17 ks_vec: -0.166667 0.166667 0.5
+isym: 18 ks_vec: -0.333333 0.166667 0.333333
+isym: 19 ks_vec: -0.166667 0.5 0.166667
+isym: 20 ks_vec: 0.5 0.333333 -0.333333
+isym: 21 ks_vec: 0.333333 -0.166667 -0.333333
+isym: 22 ks_vec: 0.5 -0.333333 0.333333
+isym: 23 ks_vec: 0.166667 0.5 -0.166667
+starsize: 12
+isym: 0 ks_vec: -0.166667 0.5 0.333333
+isym: 1 ks_vec: 0.5 0.333333 -0.166667
+isym: 2 ks_vec: -0.333333 0.166667 0.5
+isym: 3 ks_vec: 0.5 0.166667 -0.333333
+isym: 4 ks_vec: -0.166667 0.333333 0.5
+isym: 5 ks_vec: -0.333333 0.5 0.166667
+isym: 6 ks_vec: 0.166667 0.5 -0.333333
+isym: 7 ks_vec: 0.5 -0.333333 0.166667
+isym: 8 ks_vec: 0.333333 -0.166667 0.5
+isym: 9 ks_vec: 0.5 -0.166667 0.333333
+isym: 10 ks_vec: 0.166667 -0.333333 0.5
+isym: 11 ks_vec: 0.333333 0.5 -0.166667
+
+K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0093
+       2  0.16666667  0.16666667  0.16666667  0.0741
+       3  0.33333333  0.33333333  0.33333333  0.0741
+       4  0.50000000  0.50000000  0.50000000  0.0370
+       5  0.00000000  0.00000000  0.33333333  0.0556
+       6  0.16666667  0.50000000  0.16666667  0.2222
+       7  0.33333333  0.33333333  0.66666667  0.2222
+       8  0.16666667  0.50000000  0.50000000  0.2222
+       9  0.00000000  0.33333333  0.33333333  0.1111
+      10  0.00000000  0.00000000  0.66666667  0.0556
+      11  0.16666667  0.16666667  0.83333333  0.2222
+      12  1.00000000 -0.33333333 -0.33333333  0.1111
+      13  0.00000000  0.00000000  1.00000000  0.0278
+      14  0.00000000  0.33333333  0.66666667  0.2222
+      15  1.16666667 -0.50000000 -0.16666667  0.2222
+      16  1.00000000 -0.33333333  0.00000000  0.1111
+
+
+K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0093
+       2  0.16666667  0.16666667  0.16666667  0.0741
+       3  0.33333333  0.33333333  0.33333333  0.0741
+       4  0.50000000  0.50000000  0.50000000  0.0370
+       5  0.16666667  0.16666667  0.00000000  0.0556
+       6  0.33333333  0.16666667  0.33333333  0.2222
+       7  0.50000000  0.50000000  0.33333333  0.2222
+       8  0.50000000  0.33333333  0.33333333  0.2222
+       9  0.33333333  0.16666667  0.16666667  0.1111
+      10  0.33333333  0.33333333  0.00000000  0.0556
+      11  0.50000000  0.50000000  0.16666667  0.2222
+      12 -0.33333333  0.33333333  0.33333333  0.1111
+      13  0.50000000  0.50000000  0.00000000  0.0278
+      14  0.50000000  0.33333333  0.16666667  0.2222
+      15 -0.33333333  0.50000000  0.33333333  0.2222
+      16 -0.16666667  0.50000000  0.33333333  0.1111
+
+ DONE : INIT K-POINTS Time : 4.90617 (SEC)
+
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup plane waves of wave functions:                               |
+ | Use the energy cutoff and the lattice vectors to generate the      |
+ | dimensions of FFT grid. The number of FFT grid on each processor   |
+ | is 'nrxx'. The number of plane wave basis in reciprocal space is   |
+ | different for charege/potential and wave functions. We also set    |
+ | the 'sticks' for the parallel of FFT. The number of plane wave of  |
+ | each k-point is 'npwk[ik]' in each processor                       |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     energy cutoff for wavefunc (unit:Ry) = 50
+              fft grid for wave functions = [ 36, 36, 36 ]
+                    number of plane waves = 2109
+                         number of sticks = 211
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1            211           2109
+ --------------- sum -------------------
+        1            211           2109
+ DONE : INIT PLANEWAVE Time : 5.66655 (SEC)
+
+ DONE : LOCAL POTENTIAL Time : 5.68566 (SEC)
+
+
+ SETUP NONLOCAL PSEUDOPOTENTIALS IN PLANE WAVE BASIS
+ Si non-local projectors:
+ projector 1 L=0
+ projector 2 L=1
+      TOTAL NUMBER OF NONLOCAL PROJECTORS = 8
+
+ Init Non-Local PseudoPotential table : 
+ Init Non-Local-Pseudopotential done.
+ DONE : NON-LOCAL POTENTIAL Time : 5.79161 (SEC)
+
+                                     npwx = 1596
+
+ Warning_Memory_Consuming allocated:  Psi_PW 5.45508 MB
+
+ Make real space PAO into reciprocal space.
+       max mesh points in Pseudopotential = 375
+     dq(describe PAO in reciprocal space) = 0.01
+                                    max q = 853
+
+ number of pseudo atomic orbitals for Si is 2
+ DONE : INIT BASIS Time : 6.19033 (SEC)
+
+
+ -------------------------------------------
+ SELF-CONSISTENT
+ -------------------------------------------
+                                 init_chg = atomic
+ DONE : INIT SCF Time : 6.31852 (SEC)
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   1--------------------------------
+ Notice: Threshold on eigenvalues was too large.
+ hsover_error=0.08 > DRHO=0.0642668
+ Origin diag ethr = 0.01
+ New diag ethr = 0.000803335
+
+ Density error is 0.0642889639938
+                          Error Threshold = 0.000803335142954
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -15.8482551941       -215.6265739976      
+ E_Harris       -15.6324345795       -212.6901838933      
+ E_Fermi        0.4514632881         6.1424731566         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   2--------------------------------
+
+ Density error is 0.00158250292436
+                          Error Threshold = 0.000803612049923
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -15.8516458371       -215.6727060632      
+ E_Harris       -15.8239513788       -215.2959036260      
+ E_Fermi        0.4749197166         6.4616142380         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   3--------------------------------
+
+ Density error is 2.34619498298e-05
+                          Error Threshold = 1.97812865545e-05
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -15.8517482854       -215.6740999426      
+ E_Harris       -15.8525122067       -215.6844936257      
+ E_Fermi        0.4787159227         6.5132642723         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   4--------------------------------
+
+ Density error is 2.44874192419e-07
+                          Error Threshold = 2.93274372872e-07
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -15.8517514877       -215.6741435130      
+ E_Harris       -15.8511932983       -215.6665489561      
+ E_Fermi        0.4788553885         6.5151618021         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   5--------------------------------
+
+ Density error is 1.69115990341e-08
+                          Error Threshold = 3.06092740523e-09
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -15.8517515793       -215.6741447590      
+ E_KS(sigma->0) -15.8517317738       -215.6738752913      
+ E_Harris       -15.8518678745       -215.6757270362      
+ E_band         0.6662747104         9.0651324949         
+ E_one_elec     4.7838470329         65.0875780076        
+ E_Hartree      1.0828065971         14.7323395532        
+ E_xc           -4.8186069898        -65.5605114838       
+ E_Ewald        -16.8997586085       -229.9330119004      
+ E_entropy(-TS) -0.0000396110        -0.0005389355        
+ E_descf        0.0000000000         0.0000000000         
+ E_exx          0.0000000000         0.0000000000         
+ E_Fermi        0.4789253700         6.5161139489         
+----------------------------------------------------------
+
+
+ charge density convergence is achieved
+ final etot is -215.67414476 eV
+ EFERMI = 6.5161139489 eV
+
+ STATE ENERGY(eV) AND OCCUPATIONS    NSPIN == 1
+ 1/16 kpoint (Cartesian) = 0.0000 0.0000 0.0000 (1591 pws)
+       1       -5.81702     0.00925926
+       2        6.23648     0.00901548
+       3        6.23648     0.00901548
+       4        6.23648     0.00901548
+       5        8.80339        0.00000
+       6        8.80339        0.00000
+       7        8.80339        0.00000
+       8        9.70323        0.00000
+       9        13.9988        0.00000
+      10        13.9988        0.00000
+      11        14.0073        0.00000
+      12        17.4544        0.00000
+      13        17.4544        0.00000
+      14        17.4544        0.00000
+
+ 2/16 kpoint (Cartesian) = 0.16667 0.16667 0.16667 (1570 pws)
+       1       -5.44987      0.0740741
+       2        3.84512      0.0740741
+       3        5.77890      0.0740741
+       4        5.77890      0.0740741
+       5        8.60370        0.00000
+       6        9.45778        0.00000
+       7        9.45778        0.00000
+       8        11.7247        0.00000
+       9        13.3347        0.00000
+      10        13.3347        0.00000
+      11        15.1790        0.00000
+      12        16.7993        0.00000
+      13        19.3587        0.00000
+      14        19.3587        0.00000
+
+ 3/16 kpoint (Cartesian) = 0.33333 0.33333 0.33333 (1591 pws)
+       1       -4.41384      0.0740741
+       2       0.851913      0.0740741
+       3        5.22248      0.0740741
+       4        5.22248      0.0740741
+       5        8.01501        0.00000
+       6        9.74088        0.00000
+       7        9.74088        0.00000
+       8        14.0171        0.00000
+       9        14.2360        0.00000
+      10        14.2360        0.00000
+      11        15.2677        0.00000
+      12        19.7816        0.00000
+      13        20.8519        0.00000
+      14        20.8519        0.00000
+
+ 4/16 kpoint (Cartesian) = 0.50000 0.50000 0.50000 (1568 pws)
+       1       -3.42560      0.0370370
+       2      -0.825389      0.0370370
+       3        5.02248      0.0370370
+       4        5.02248      0.0370370
+       5        7.79104        0.00000
+       6        9.56343        0.00000
+       7        9.56343        0.00000
+       8        13.8231        0.00000
+       9        16.7896        0.00000
+      10        16.7896        0.00000
+      11        17.5040        0.00000
+      12        17.6284        0.00000
+      13        17.6284        0.00000
+      14        19.1810        0.00000
+
+ 5/16 kpoint (Cartesian) = 0.0000 0.0000 0.33333 (1559 pws)
+       1       -5.32516      0.0555556
+       2        4.22581      0.0555556
+       3        5.02005      0.0555556
+       4        5.02005      0.0555556
+       5        7.90378        0.00000
+       6        10.5426        0.00000
+       7        10.6038        0.00000
+       8        10.6038        0.00000
+       9        12.8659        0.00000
+      10        14.5399        0.00000
+      11        15.8500        0.00000
+      12        18.2938        0.00000
+      13        18.2938        0.00000
+      14        18.8206        0.00000
+
+ 6/16 kpoint (Cartesian) = 0.16667 0.50000 0.16667 (1592 pws)
+       1       -4.49523       0.222222
+       2        1.78737       0.222222
+       3        4.21454       0.222222
+       4        4.45854       0.222222
+       5        8.16205        0.00000
+       6        10.3004        0.00000
+       7        10.7469        0.00000
+       8        11.3299        0.00000
+       9        15.3409        0.00000
+      10        15.3785        0.00000
+      11        16.5667        0.00000
+      12        19.0380        0.00000
+      13        19.9648        0.00000
+      14        21.4526        0.00000
+
+ 7/16 kpoint (Cartesian) = 0.33333 0.33333 0.66667 (1585 pws)
+       1       -3.27047       0.222222
+       2      -0.432772       0.222222
+       3        3.41752       0.222222
+       4        4.43022       0.222222
+       5        8.24063        0.00000
+       6        10.3490        0.00000
+       7        10.8627        0.00000
+       8        12.6472        0.00000
+       9        15.5915        0.00000
+      10        16.7233        0.00000
+      11        17.9738        0.00000
+      12        18.1103        0.00000
+      13        18.8663        0.00000
+      14        22.3377        0.00000
+
+ 8/16 kpoint (Cartesian) = 0.16667 0.50000 0.50000 (1578 pws)
+       1       -3.66836       0.222222
+       2       0.183528       0.222222
+       3        3.13494       0.222222
+       4        4.92009       0.222222
+       5        8.67489        0.00000
+       6        10.3389        0.00000
+       7        10.4713        0.00000
+       8        13.5102        0.00000
+       9        13.5690        0.00000
+      10        15.6095        0.00000
+      11        17.6535        0.00000
+      12        19.0285        0.00000
+      13        21.1110        0.00000
+      14        21.6347        0.00000
+
+ 9/16 kpoint (Cartesian) = 0.0000 0.33333 0.33333 (1574 pws)
+       1       -4.85129       0.111111
+       2        2.51839       0.111111
+       3        3.76732       0.111111
+       4        5.66648       0.111111
+       5        9.30320        0.00000
+       6        9.80810        0.00000
+       7        10.0628        0.00000
+       8        11.8917        0.00000
+       9        12.3288        0.00000
+      10        15.6431        0.00000
+      11        16.6260        0.00000
+      12        17.6749        0.00000
+      13        19.5685        0.00000
+      14        21.8344        0.00000
+
+ 10/16 kpoint (Cartesian) = 0.0000 0.0000 0.66667 (1580 pws)
+       1       -3.88175      0.0555556
+       2        1.24031      0.0555556
+       3        3.77407      0.0555556
+       4        3.77407      0.0555556
+       5        6.89184    0.000256262
+       6        8.15272        0.00000
+       7        13.5277        0.00000
+       8        13.5277        0.00000
+       9        16.0648        0.00000
+      10        16.1563        0.00000
+      11        19.2442        0.00000
+      12        19.6883        0.00000
+      13        19.6883        0.00000
+      14        21.2646        0.00000
+
+ 11/16 kpoint (Cartesian) = 0.16667 0.16667 0.83333 (1596 pws)
+       1       -2.69392       0.222222
+       2      -0.334399       0.222222
+       3        2.51659       0.222222
+       4        3.63584       0.222222
+       5        7.22400    1.03662e-07
+       6        8.90341        0.00000
+       7        13.7129        0.00000
+       8        13.7304        0.00000
+       9        16.8523        0.00000
+      10        16.9505        0.00000
+      11        18.5981        0.00000
+      12        19.0899        0.00000
+      13        20.8897        0.00000
+      14        21.9951        0.00000
+
+ 12/16 kpoint (Cartesian) = 1.0000 -0.33333 -0.33333 (1578 pws)
+       1       -2.48326       0.111111
+       2      -0.551710       0.111111
+       3        1.70966       0.111111
+       4        4.08774       0.111111
+       5        7.74148        0.00000
+       6        11.9892        0.00000
+       7        12.7483        0.00000
+       8        13.3266        0.00000
+       9        13.6834        0.00000
+      10        13.8981        0.00000
+      11        20.5509        0.00000
+      12        21.1272        0.00000
+      13        21.9278        0.00000
+      14        21.9279        0.00000
+
+ 13/16 kpoint (Cartesian) = 0.0000 0.0000 1.0000 (1588 pws)
+       1       -1.60454      0.0277778
+       2       -1.60454      0.0277778
+       3        3.33176      0.0277778
+       4        3.33176      0.0277778
+       5        6.86023    0.000237493
+       6        6.86023    0.000237493
+       7        16.3892        0.00000
+       8        16.3892        0.00000
+       9        17.1866        0.00000
+      10        17.1866        0.00000
+      11        18.8238        0.00000
+      12        18.8238        0.00000
+      13        19.2269        0.00000
+      14        19.2269        0.00000
+
+ 14/16 kpoint (Cartesian) = 0.0000 0.33333 0.66667 (1587 pws)
+       1       -3.48566       0.222222
+       2       0.592697       0.222222
+       3        2.58295       0.222222
+       4        3.89149       0.222222
+       5        9.05879        0.00000
+       6        9.89322        0.00000
+       7        10.4884        0.00000
+       8        13.3194        0.00000
+       9        15.2548        0.00000
+      10        16.1446        0.00000
+      11        19.2236        0.00000
+      12        19.4331        0.00000
+      13        20.0939        0.00000
+      14        21.1133        0.00000
+
+ 15/16 kpoint (Cartesian) = 1.1667 -0.50000 -0.16667 (1584 pws)
+       1       -2.47175       0.222222
+       2      -0.635919       0.222222
+       3        2.13736       0.222222
+       4        3.40907       0.222222
+       5        9.53591        0.00000
+       6        9.79078        0.00000
+       7        12.3125        0.00000
+       8        12.7724        0.00000
+       9        13.8115        0.00000
+      10        17.3332        0.00000
+      11        18.2107        0.00000
+      12        19.6639        0.00000
+      13        22.4803        0.00000
+      14        23.0741        0.00000
+
+ 16/16 kpoint (Cartesian) = 1.0000 -0.33333 0.0000 (1586 pws)
+       1       -1.47430       0.111111
+       2       -1.47430       0.111111
+       3        2.50084       0.111111
+       4        2.50084       0.111111
+       5        8.93783        0.00000
+       6        8.93783        0.00000
+       7        13.0079        0.00000
+       8        13.0079        0.00000
+       9        16.8180        0.00000
+      10        16.8180        0.00000
+      11        19.2073        0.00000
+      12        19.2073        0.00000
+      13        22.6796        0.00000
+      14        22.6796        0.00000
+
+
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -215.6741447590112 eV
+ --------------------------------------------
+
+
+TIME STATISTICS
+----------------------------------------------------------------------------------
+       CLASS_NAME                  NAME             TIME/s  CALLS   AVG/s  PER/%  
+----------------------------------------------------------------------------------
+                        total                       13.90  17       0.82   100.00 
+ Driver                 reading                     2.81   1        2.81   20.21  
+ Input_Conv             Convert                     0.08   1        0.08   0.59   
+ Driver                 driver_line                 11.09  1        11.09  79.78  
+ UnitCell               check_tau                   0.00   1        0.00   0.00   
+ PW_Basis_Sup           setuptransform              0.00   1        0.00   0.03   
+ PW_Basis_Sup           distributeg                 0.00   1        0.00   0.00   
+ mymath                 heapsort                    0.00   150      0.00   0.01   
+ Charge_Mixing          init_mixing                 0.00   2        0.00   0.00   
+ Symmetry               analy_sys                   0.40   1        0.40   2.91   
+ PW_Basis_K             setuptransform              0.00   1        0.00   0.02   
+ PW_Basis_K             distributeg                 0.00   1        0.00   0.00   
+ PW_Basis               setup_struc_factor          0.00   1        0.00   0.00   
+ ppcell_vl              init_vloc                   0.00   1        0.00   0.01   
+ ppcell_vnl             init                        0.03   1        0.03   0.23   
+ ppcell_vnl             init_vnl                    0.01   1        0.01   0.04   
+ PSIInit                prepare_init                0.02   1        0.02   0.16   
+ psi_initializer_atomic initialize                  0.00   1        0.00   0.00   
+ psi_initializer_atomic initialize_only_once        0.00   1        0.00   0.00   
+ psi_initializer_atomic cal_ovlp_pswfcjlq           0.02   1        0.02   0.16   
+ Ions                   opt_ions                    6.84   1        6.84   49.23  
+ ESolver_KS_PW          runner                      6.81   1        6.81   48.98  
+ ESolver_KS_PW          before_scf                  0.07   1        0.07   0.53   
+ H_Ewald_pw             compute_ewald               0.00   1        0.00   0.00   
+ Charge                 set_rho_core                0.00   1        0.00   0.00   
+ Charge                 atomic_rho                  0.03   2        0.02   0.24   
+ PW_Basis_Sup           recip2real                  0.02   20       0.00   0.12   
+ PW_Basis_Sup           gathers_scatterp            0.00   20       0.00   0.01   
+ Potential              init_pot                    0.01   1        0.01   0.04   
+ Potential              update_from_charge          0.03   6        0.00   0.19   
+ Potential              cal_fixed_v                 0.00   1        0.00   0.01   
+ PotLocal               cal_fixed_v                 0.00   1        0.00   0.01   
+ Potential              cal_v_eff                   0.02   6        0.00   0.18   
+ H_Hartree_pw           v_hartree                   0.01   6        0.00   0.09   
+ PW_Basis_Sup           real2recip                  0.02   26       0.00   0.13   
+ PW_Basis_Sup           gatherp_scatters            0.00   26       0.00   0.01   
+ PotXC                  cal_v_eff                   0.01   6        0.00   0.08   
+ XC_Functional          v_xc                        0.01   6        0.00   0.08   
+ Potential              interpolate_vrs             0.00   6        0.00   0.00   
+ Symmetry               rhog_symmetry               0.01   7        0.00   0.07   
+ Symmetry               group fft grids             0.00   7        0.00   0.02   
+ PSIInit                initialize_psi              0.02   1        0.02   0.15   
+ Nonlocal               getvnl                      0.02   112      0.00   0.17   
+ pp_cell_vnl            getvnl                      0.02   112      0.00   0.17   
+ Structure_Factor       get_sk                      0.00   144      0.00   0.03   
+ psi_initializer_atomic init_psig                   0.02   16       0.00   0.13   
+ psi_initializer        random_t                    0.01   8        0.00   0.07   
+ psi_initializer_random random_t                    0.01   8        0.00   0.08   
+ ESolver_KS_PW          hamilt2density_single       4.98   6        0.83   35.82  
+ HSolverPW              solve                       4.96   6        0.83   35.67  
+ Diago_DavSubspace      diag_once                   4.23   96       0.04   30.45  
+ Diago_DavSubspace      first                       1.32   96       0.01   9.47   
+ DavSubspace            hpsi_func                   3.79   411      0.01   27.26  
+ Operator               hPsi                        3.79   411      0.01   27.25  
+ Operator               EkineticPW                  0.01   411      0.00   0.07   
+ Operator               VeffPW                      3.73   411      0.01   26.81  
+ PW_Basis_K             recip2real                  2.51   5194     0.00   18.06  
+ PW_Basis_K             gathers_scatterp            0.15   5194     0.00   1.11   
+ PW_Basis_K             real2recip                  1.74   3850     0.00   12.49  
+ PW_Basis_K             gatherp_scatters            0.03   3850     0.00   0.25   
+ Operator               NonlocalPW                  0.05   411      0.00   0.36   
+ Nonlocal               add_nonlocal_pp             0.02   411      0.00   0.15   
+ Diago_DavSubspace      cal_elem                    0.13   411      0.00   0.91   
+ Diago_DavSubspace      diag_zhegvx                 0.17   411      0.00   1.22   
+ Diago_DavSubspace      cal_grad                    2.62   315      0.01   18.82  
+ Diago_DavSubspace      check_update                0.00   315      0.00   0.00   
+ Diago_DavSubspace      last                        0.03   106      0.00   0.25   
+ Diago_DavSubspace      refresh                     0.00   10       0.00   0.03   
+ ElecStatePW            psiToRho                    0.67   6        0.11   4.83   
+ Charge_Mixing          get_drho                    0.01   6        0.00   0.06   
+ Charge_Mixing          inner_product_recip_rho     0.00   6        0.00   0.00   
+ Charge                 mix_rho                     0.01   4        0.00   0.04   
+ Charge                 Broyden_mixing              0.00   4        0.00   0.01   
+ Charge_Mixing          inner_product_recip_hartree 0.00   12       0.00   0.00   
+ ModuleIO               write_rhog                  0.14   1        0.14   1.03   
+ ESolver_KS_PW          after_scf                   1.26   1        1.26   9.03   
+ ModuleIO               write_istate_info           0.79   1        0.79   5.71   
+----------------------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)--------
+                         total          15.66
+                        Psi_PW          5.455
+              DAV::psi_in_iter          1.364
+                     DAV::hphi          1.364
+ -------------   < 1.0 MB has been ignored ----------------
+ ----------------------------------------------------------
+
+ Start  Time  : Sat Jan  2 03:37:23 2027
+ Finish Time  : Sat Jan  2 03:37:37 2027
+ Total  Time  : 0 h 0 mins 14 secs 
