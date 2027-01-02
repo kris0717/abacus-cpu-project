@@ -9,12 +9,17 @@
 需要 Linux、Python 3、taskset/lscpu、CMake、Ninja、C++11 编译器、MPI、
 FFTW3 OpenMP、BLAS/LAPACK、ScaLAPACK、LibXC；构建测试还需 GoogleTest。
 
-在同一个父目录 clone 两个仓库，然后在核心仓库建立固定基线 worktree：
+下列命令按 `data/final/` 的版本构建候选 `1376140` 和基线 `0d35f6f`。核心分支已随审查推进，
+因此需显式切换到测量提交。若要单独验证[上游合并版](MERGE_REVIEW.md)，可在新副本中
+将候选的 fetch 地址换成上游仓库，提交换为 `5618aec5cbb2435ee361490228ce889a98ea1b3b`，
+并单独记录测试版本及结果。
 
 ```bash
 git clone -b perf/cpu-pw-veff-nonlocal-vnl https://github.com/kris0717/abacus-develop.git
 git clone https://github.com/kris0717/abacus-cpu-project.git
 cd abacus-develop
+git fetch origin 137614067937dfd39e949b9226c3c31d05b8ab65
+git switch --detach FETCH_HEAD
 git worktree add --detach ../abacus-baseline 0d35f6f
 cmake -S ../abacus-baseline -B ../abacus-baseline/build -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DENABLE_LCAO=OFF -DENABLE_ELPA=OFF -DBUILD_TESTING=OFF
@@ -80,8 +85,17 @@ python3 -m venv .venv
 
 需 DejaVu Sans 和 Droid Sans Fallback 字体；Ubuntu 对应 `fonts-dejavu-core` 与
 `fonts-droid-fallback`。生成器从 `data/final/summary.json` 生成报告、演示 PDF、
-Markdown 源稿和 PNG/SVG 图表，不修改原始运行数据。
+Markdown 源稿和 PNG/SVG 图表，不修改原始运行数据。课程模板排版的 [course-report.pdf](output/pdf/course-report.pdf) 单独从 Word 导出，不受该脚本影响。
 
 历史 `Si8_gamma` 标签只表示单 Gamma k 点：PW 会将 `gamma_only` 重置为 false。
 新脚本使用 `Si8_single_kpt`，移除了该无效参数。OpenMPI 自动追加
 `--bind-to none`，让 `taskset` 保留物理核掩码；MPICH 不追加此参数。
+
+## 从原始记录复核课程报告
+
+在资料仓库根目录运行以下命令。第一条读取原实验的 72 份记录，检查每次的输入一致性、收敛、能量和 Veff 计时，并重新计算九组加速比。第二条从七组补充实验的输出读取最终能量并生成截断能表。两项检查只需 Python 3.11 或更高版本的标准库。
+
+    python scripts/verify_runs.py
+    python data/Si2-cutoff/sweep.py audit
+
+补充实验使用 ABACUS 3.10.1，原性能比较使用 3.11.0-beta16 的两个独立构建。环境锁定文件、重新计算与核对方法见 [Si2 截断能实验](data/Si2-cutoff/README.md)。

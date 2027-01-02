@@ -10,15 +10,14 @@
 
 向上游 PR：https://github.com/deepmodeling/abacus-develop/pull/8697
 
-三仓库均为 public。当前 PR 已提交、未合并，不主张合并加分。
+三仓库均为 public。PR 于 2027-01-01 合入上游 `develop`，合并提交为 [`5618aec`](https://github.com/deepmodeling/abacus-develop/commit/5618aec5cbb2435ee361490228ce889a98ea1b3b)。
+两位维护者批准合并，16 项 GitHub Actions 检查和 2 项文档构建均通过，详见[合并与审查记录](MERGE_REVIEW.md)。
 
 ## 三、报告正文
 
-PDF 附件：output/pdf/abacus_cpu_project_report.pdf
+更新报告见[课程报告公开版](output/pdf/course-report.pdf)，另有[补充实验](data/Si2-cutoff/README.md)。合并前的[报告 PDF](output/pdf/abacus_cpu_project_report.pdf) 保留作历史记录。
 
-可编辑源稿：report.md
-
-演示材料：output/pdf/abacus_cpu_presentation.pdf；可编辑源稿 presentation.md
+演示材料保留[历史 PDF](output/pdf/abacus_cpu_presentation.pdf) 与[可编辑源稿](presentation.md)。
 
 最终原始输入、数据及运行日志：data/final/
 
@@ -28,13 +27,12 @@ AI 使用与个人贡献说明：[CONTRIBUTION.md](CONTRIBUTION.md) 与报告第
 
 技术讨论与验证记录：[DISCUSSION.md](DISCUSSION.md) 和 [REVIEW.md](REVIEW.md)。
 
-## 个人信息与自述
+## 个人贡献
 
 个人贡献自述已由本人确认，见 CONTRIBUTION.md。项目较多使用 AI 辅助编码与验证；
 本人承担任务定义、候选方案提供、验证要求、项目推进和材料审查。
-姓名、学号、团队成员、自评及互评结果由提交者在课程表单中填写。
 
-## 评分口径
+## 测量版本与范围
 
-所有性能结果是本机固定自测输入的三次配对中位数。截图中关于自测 benchmarks
-是否用于评分的文字有识别不确定，不能替代评分方明确指定的统一负载。
+`data/final/` 的九组加速比取本机三次配对时间比的中位数。基线为 `0d35f6f`，候选为
+`1376140`。审查修订后另做了[算子与单 Γ 点验证](MAINTAINER_REVIEW.md)，未重测完整矩阵。

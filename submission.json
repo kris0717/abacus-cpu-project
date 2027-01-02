@@ -6,7 +6,21 @@
   "core_commit": "137614067937dfd39e949b9226c3c31d05b8ab65",
   "baseline_commit": "0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a",
   "branch": "perf/cpu-pw-veff-nonlocal-vnl",
-  "pull_request_status": "OPEN (not merged)",
+  "pull_request_status": "MERGED",
   "contribution_document": "CONTRIBUTION.md",
-  "publication_target": "public"
+  "publication_target": "public",
+  "pull_request_head": "d47dce0c550ccf9d2dbf3b151b4845b2d9c35c6b",
+  "merged_at": "2027-01-01T06:37:47Z",
+  "merge_commit": "5618aec5cbb2435ee361490228ce889a98ea1b3b",
+  "merge_url": "https://github.com/deepmodeling/abacus-develop/commit/5618aec5cbb2435ee361490228ce889a98ea1b3b",
+  "merge_review": "MERGE_REVIEW.md",
+  "report": "output/pdf/course-report.pdf",
+  "cutoff_sweep": "data/Si2-cutoff/runs/cutoff.csv",
+  "cutoff_version": "v3.10.1",
+  "measurement_verification": "verification/recomputed.csv",
+  "cutoff_commit": "58dbef01757c4a3e902a8671689b8aaf0e62ab04",
+  "pr_checks": {
+    "github_actions_success": 16,
+    "read_the_docs_success": 2
+  }
 }

@@ -12,7 +12,7 @@ ABACUS 是用于电子结构计算的开源密度泛函理论软件。平面波�
 
 ## 能带并行与 FFT 数据流
 
-基线对能带逐个执行逆 FFT、有效势乘法和正 FFT；FFT 内部按网格平面并行。候选在 CPU、单 rank/pool、非 gamma、标量波函数且每线程至少四个能带时，把能带分配给外层 OpenMP 线程。每线程独立使用 fftw_malloc 分配的实/倒空间缓冲区，以保持 FFTW 新数组执行所要求的对齐。
+基线对能带逐个执行逆 FFT、有效势乘法和正 FFT；FFT 内部按网格平面并行。候选在使用原生 FFTW 的 OpenMP CPU 上，满足每个 pool 仅一个 rank、关闭 gamma_only、标量波函数且每线程至少四个能带时，把能带分配给外层 OpenMP 线程。每线程独立使用 fftw_malloc 分配的实/倒空间缓冲区，以保持 FFTW 新数组执行所要求的对齐。
 
 ![图表](figures/dataflow.png)
 

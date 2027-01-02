@@ -1,7 +1,7 @@
 # 代码审查与验证依据
 
 核查范围为上游 `0d35f6f` 至候选 `1376140`。本文件整理规范、实现和执行证据，
-个人审阅职责见 [贡献说明](CONTRIBUTION.md)。这些检查记录不代表上游批准。
+个人审阅职责见 [贡献说明](CONTRIBUTION.md)。上游批准及合并记录见 [MERGE_REVIEW.md](MERGE_REVIEW.md)。
 
 ## 实现与规范检查
 
@@ -50,12 +50,12 @@ MPI PW 测试在 MPI=1/OMP=2 下为 52/52（1 skipped），MPI=2/OMP=1 下为 53
 端到端加速为 1.059–1.251×。全部配置与各次时间见
 [summary.json](data/final/summary.json)，测法见 [复现说明](REPRODUCE.md)。
 
-本机未运行 GPU、LCAO 或其他 FFT 后端构建，也未测硬件计数器。固定硅自测输入
-不替代课程评分方的统一负载；每组仅三次实测，不主张统计显著性。
+本机未运行 GPU、LCAO 或其他 FFT 后端构建，也未测硬件计数器。每组固定硅输入
+仅三次实测，不主张统计显著性。
 
 ## Maintainer review 后续修改
 
 PR #8697 的 6 个 review 线程（含 7 类修改要求）均已对应修改并逐条回复，新验证见
 [MAINTAINER_REVIEW.md](MAINTAINER_REVIEW.md)。初版测量表保留历史 commit 的结果；
-`Si8_gamma` 实际是复杂 PW FFT 的单 Gamma k 点，新的输入名称为
+`Si8_gamma` 实际为单 Gamma k 点，使用复数 PW FFT，新的输入名称为
 `Si8_single_kpt`。新 smoke run 与 float 测试不替代完整性能矩阵。

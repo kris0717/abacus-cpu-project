@@ -21,9 +21,9 @@
 ## 自测输入
 
 Si2/Si8 硅金刚石原胞/常规胞几何和数值设置由实验脚本固定。
-它们不是外部下载数据，也不是评分方指定的官方 benchmark。
+这三组输入用于本机性能测试。
 晶格常数 10.2 bohr，Si2 cutoff 80 Ry/kmesh 6x6x6；Si8 cutoff 60 Ry/kmesh 4x4x4；
-gamma 版单 k 点。原子坐标、k 点、INPUT 在每个 run 目录中完整保存。
+历史名称 `Si8_gamma` 表示单 Γ 点的复数 PW FFT。原子坐标、k 点、INPUT 在每个 run 目录中完整保存。
 脚本源码：https://github.com/kris0717/abacus-cpu-project/blob/main/scripts/reproduce_abacus_bench.py
 
 ## 原始测量数据
@@ -42,9 +42,13 @@ gamma 版单 k 点。原子坐标、k 点、INPUT 在每个 run 目录中完整�
 - 代理治理：https://github.com/deepmodeling/abacus-develop/blob/0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a/docs/developers_guide/agent_governance.md
 - CMake 规范：https://github.com/deepmodeling/abacus-develop/blob/0d35f6fff61d5c13b21d23eba6e627c5cfffbc7a/docs/developers_guide/cmake_guidelines.md
 - 官方单元测试随固定上游 source/ 提供；精确命令和结果见 verification/core-tests.log。
-- 课程要求由提交者提供文字转写，其中有关自测 benchmarks 的一句识别不确定。
+- [上游审查与合并记录](MERGE_REVIEW.md) 列出 PR #8697 的审查、检查和合并提交。
 
 ## 本仓库自有内容
 
 自有文档、图表生成代码及测量记录使用 MIT，见 LICENSE。
 该许可不覆盖第三方上游代码或赝势；核心修改依循上游代码许可。
+
+## Si2 截断能补充实验
+
+2027-01-02 使用 conda-forge ABACUS v3.10.1，复用 Si2 原胞、6×6×6 的 k 点网格和同一赝势。七个截断能点只用于比较总能量，不计入优化前后的九组性能数据。[输入与运行日志](data/Si2-cutoff/runs/)及[实验说明](data/Si2-cutoff/README.md)给出复现信息。仓库自编的核验脚本和说明沿用 MIT 许可。
